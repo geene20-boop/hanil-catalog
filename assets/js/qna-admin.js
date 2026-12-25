@@ -100,6 +100,7 @@
     /* ── 답변 작성 ── */
     function drawMain() {
         var it = state.items.filter(function (x) { return x.id === state.sel; })[0];
+        var priv = it && it.visibility === 'priv';
         var main = $('[data-ad-main]');
         if (!it) { main.innerHTML = '<p class="qna-hint">왼쪽에서 상담을 골라 주세요.</p>'; return; }
         var prodOpts = '<option value="">제품 연결 안 함</option>' + Object.keys(state.products).map(function (k) {
@@ -111,13 +112,16 @@
         main.innerHTML =
             '<div class="qna-ad__q"><b>[' + esc(it.crop) + ']</b> ' + esc(it.body) + '</div>' + photos +
             '<dl class="qna-ad__meta">' +
-            '<dt>보낸 분</dt><dd>' + (it.name ? esc(it.name) + ' · ' + esc(it.region) : '보관 기간이 지나 지움') + '</dd>' +
-            '<dt>공개</dt><dd>' + (it.visibility === 'priv' ? '비공개 상담 (전화로 답변)' : '공개 상담') + '</dd>' +
+            '<dt>접수번호</dt><dd>' + it.id + '</dd>' +
+            (it.region ? '<dt>지역</dt><dd>' + esc(it.region) + '</dd>' : '') +
+            (it.name ? '<dt>이름</dt><dd>' + esc(it.name) + ' (예전에 받은 상담, 공개 안 함)</dd>' : '') +
+            '<dt>방식</dt><dd>' + (priv ? '예전 비공개 상담 (전화로 답변, 공개 안 함)' : '익명 질문 (답변하면 공개)') + '</dd>' +
             (it.visibility === 'priv' ? '<dt>전화</dt><dd>' + (it.phone ? esc(it.phone) + ' <button type="button" class="qna-btn qna-btn--sm qna-btn--warn" data-act="clear-phone">통화 마침 · 번호 지우기</button><br><small>' + esc(new Date(it.phone_until).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })) + '에 자동으로 지워집니다</small>' : '지움') + '</dd>' : '') +
             ((it.soil_ph || it.soil_si) ? '<dt>토양검정</dt><dd>' + (it.soil_ph ? 'pH ' + esc(it.soil_ph) + ' ' : '') + (it.soil_si ? '유효규산 ' + esc(it.soil_si) + ' mg/kg' : '') + '</dd>' : '') +
             (it.product ? '<dt>물어본 제품</dt><dd>' + esc(state.products[it.product] || it.product) + '</dd>' : '') +
             '<dt>접수</dt><dd>' + esc(new Date(it.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })) + '</dd></dl>' +
-            '<div class="qna-ad__edit">' +
+            (priv ? '' : '<div class="qna-ad__edit">' +
+            '<label for="ad-body">공개할 질문 (개인정보나 업체 이름만 가려 주십시오. 뜻을 바꾸지 마십시오)</label><textarea id="ad-body" maxlength="2000">' + esc(it.body) + '</textarea>' +
             '<label for="ad-judge">상황 판단</label><textarea id="ad-judge">' + esc(it.ans_judge || '') + '</textarea>' +
             '<label for="ad-manage">관리 방법</label><textarea id="ad-manage">' + esc(it.ans_manage || '') + '</textarea>' +
             '<label for="ad-check">함께 확인 (선택)</label><textarea id="ad-check">' + esc(it.ans_check || '') + '</textarea>' +
@@ -125,15 +129,18 @@
             '<div class="qna-tmpl" aria-label="자주 쓰는 문장">' + Object.keys(TEMPLATES).map(function (k) {
                 return '<button type="button" data-tmpl="' + esc(k) + '">+ ' + esc(k) + '</button>';
             }).join('') + '</div>' +
-            (it.photos.length && it.visibility === 'pub' ? '<label class="qna-check-row"><input type="checkbox" id="ad-photo-pub"' + (it.photo_public ? ' checked' : '') + '> 사진을 답변과 함께 공개 (얼굴·번호판이 없는지 확인 후)</label>' : '') +
-            '<div class="qna-checker" data-checker role="status" aria-live="polite"></div>' +
+            '<label class="qna-check-row"><input type="checkbox" id="ad-checked"> 질문과 답변에 개인정보, 비방, 다른 업체 이름, 확인되지 않은 효과 표현이 없습니다.</label>' +
+            '<div class="qna-checker" data-checker role="status" aria-live="polite"></div>') +
             '<div class="qna-actions">' +
             '<button type="button" class="qna-btn qna-btn--sm qna-btn--warn" data-act="delete">삭제 (요청 시)</button>' +
-            '<button type="button" class="qna-btn qna-btn--sm qna-btn--ghost" data-act="' + (it.hidden ? 'show' : 'hide') + '">' + (it.hidden ? '다시 보이기' : '목록에서 숨기기') + '</button>' +
-            '<button type="button" class="qna-btn qna-btn--sm" data-act="answer">' + (it.status === 'done' ? '답변 고치기' : '답변 게시') + '</button></div>' +
+            (priv ? '' : '<button type="button" class="qna-btn qna-btn--sm qna-btn--ghost" data-act="' + (it.hidden ? 'show' : 'hide') + '">' + (it.hidden ? '다시 보이기' : '공개하지 않기') + '</button>' +
+            '<button type="button" class="qna-btn qna-btn--sm" data-act="answer">' + (it.status === 'done' ? '답변 고치기' : '답변 게시') + '</button>') + '</div>' +
             '<p class="qna-msg" data-ad-msg role="status"></p>';
 
-        ['#ad-judge', '#ad-manage', '#ad-check'].forEach(function (s) { main.querySelector(s).addEventListener('input', checkWords); });
+        if (!priv) {
+            ['#ad-judge', '#ad-manage', '#ad-check'].forEach(function (s) { main.querySelector(s).addEventListener('input', checkWords); });
+            checkWords();
+        }
         main.querySelectorAll('[data-tmpl]').forEach(function (b) {
             b.addEventListener('click', function () {
                 var t = main.querySelector('#ad-check');
@@ -144,7 +151,6 @@
         main.querySelectorAll('[data-act]').forEach(function (b) {
             b.addEventListener('click', function () { act(it, b.dataset.act, b); });
         });
-        checkWords();
     }
 
     function checkWords() {
@@ -180,7 +186,8 @@
                 manage: main.querySelector('#ad-manage').value,
                 check: main.querySelector('#ad-check').value,
                 product: main.querySelector('#ad-prod').value,
-                photoPublic: !!(main.querySelector('#ad-photo-pub') && main.querySelector('#ad-photo-pub').checked)
+                body: main.querySelector('#ad-body').value,
+                checked: main.querySelector('#ad-checked').checked
             };
         }
         msg.textContent = '처리하고 있습니다…';

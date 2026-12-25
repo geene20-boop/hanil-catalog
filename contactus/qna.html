@@ -50,7 +50,7 @@
                             <div>
                                 <div class="qna-hero__ey" data-i18n="qna.eyebrow">Q&amp;A · 재배상담</div>
                                 <h1 id="qna-title" data-i18n="qna.title">흙에서 시작된 궁금증,<br><em>흙을 아는 사람</em>이 답합니다</h1>
-                                <p data-i18n="qna.desc">작물과 증상을 남겨 주시면 토양개량제 기술팀이 재배 처방 형식으로 답변해 드립니다.</p>
+                                <p data-i18n="qna.desc">이름과 전화번호 없이 익명으로 물어보십시오. 담당자가 확인한 뒤 답변과 함께 공개합니다.</p>
                                 <nav class="qna-tabs" aria-label="상담문의">
                                     <a href="./contact-us.html" data-i18n="qna.tabContact">연락처 · 오시는 길</a>
                                     <a href="./qna.html" class="is-on" aria-current="page" data-i18n="qna.tabQna">Q&amp;A 재배상담</a>
@@ -84,29 +84,20 @@
                             <div class="qna-rail" role="group" aria-label="작물로 보기" data-qna-rail></div>
                             <div class="qna-tools">
                                 <div class="qna-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="qna-search" placeholder="증상으로 찾기 (예: 잎 노랗게, 쓰러짐)" aria-label="상담 검색"></div>
-                                <div class="qna-seg" role="group" aria-label="답변 상태" data-qna-seg>
-                                    <button type="button" data-f="all" aria-pressed="true">전체</button>
-                                    <button type="button" data-f="done" aria-pressed="false">답변완료</button>
-                                    <button type="button" data-f="wait" aria-pressed="false">대기</button>
-                                </div>
                             </div>
                             <p class="qna-count" data-qna-count aria-live="polite">상담 목록을 불러오는 중입니다.</p>
+                            <p class="qna-hint" data-qna-waiting hidden></p>
                             <div class="qna-list" data-qna-list></div>
                         </div>
 
                         <aside class="qna-ask" aria-labelledby="qna-ask-title">
-                            <div class="qna-ask__h"><h2 id="qna-ask-title">재배상담 접수</h2><a class="qna-ask__call" href="tel:+82547629691" aria-label="전화 상담 054-762-9691"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화 상담</a></div>
+                            <div class="qna-ask__h"><h2 id="qna-ask-title">익명으로 질문하기</h2><a class="qna-ask__call" href="tel:+82547629691" aria-label="전화 상담 054-762-9691"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화 상담</a></div>
                             <form data-qna-form novalidate>
                                 <div class="qna-st"><div class="qna-st__l"><i>1</i>작물</div><div class="qna-mini" role="group" aria-label="작물 선택" data-qna-mini></div></div>
                                 <div class="qna-st">
                                     <div class="qna-st__l"><i>2</i>어떤 점이 궁금하신가요</div>
-                                    <textarea id="qna-body" name="body" maxlength="2000" placeholder="생육 시기, 증상, 지금까지 준 비료를 함께 적어주시면 더 정확합니다." aria-label="문의 내용"></textarea>
-                                    <div class="qna-photo-pick">
-                                        <label class="qna-photo-btn" for="qna-photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>증상 사진 올리기 (최대 3장, 선택)</label>
-                                        <input type="file" id="qna-photos" accept="image/*" multiple hidden>
-                                        <div class="qna-thumbs" data-qna-thumbs></div>
-                                        <p class="qna-hint">비공개 상담 사진은 담당자만 봅니다. 공개 상담 사진은 답변과 함께 공개될 수 있습니다. 얼굴이나 차량 번호판이 나오지 않게 찍어 주세요.</p>
-                                    </div>
+                                    <textarea id="qna-body" name="body" maxlength="2000" placeholder="생육 시기, 증상, 지금까지 준 비료를 함께 적어주시면 더 정확합니다." aria-label="질문 내용"></textarea>
+                                    <p class="qna-hint"><b>이름, 전화번호, 주소, 농장명은 적지 마십시오.</b> 이웃이나 업체 이름도 빼 주십시오.</p>
                                     <details class="qna-soil"><summary>토양검정 결과·사용 제품 적기 (선택)</summary>
                                         <div class="qna-two"><input type="text" id="qna-ph" name="soil_ph" placeholder="pH (예: 5.4)" inputmode="decimal" aria-label="토양 pH"><input type="text" id="qna-si" name="soil_si" placeholder="유효규산 mg/kg" inputmode="decimal" aria-label="유효규산"></div>
                                         <div class="qna-two" style="grid-template-columns:1fr"><select id="qna-product" name="product" aria-label="쓰고 있거나 궁금한 제품">
@@ -123,37 +114,21 @@
                                     </details>
                                 </div>
                                 <div class="qna-st">
-                                    <div class="qna-st__l"><i>3</i>보내는 분 <small>목록에는 가려서 표시</small></div>
-                                    <div class="qna-two"><input type="text" id="qna-name" name="name" maxlength="30" placeholder="이름 또는 농장명" autocomplete="off" aria-label="이름 또는 농장명">
-                                        <select id="qna-region" name="region" aria-label="지역"><option value="">지역</option><option>경북</option><option>경남</option><option>전남</option><option>전북</option><option>충남</option><option>충북</option><option>강원</option><option>경기</option><option>제주</option><option>서울·인천</option><option>부산·대구·울산</option><option>광주·대전·세종</option><option>기타</option></select></div>
-                                    <div class="qna-vis">
-                                        <label><input type="radio" name="visibility" id="qna-vis-pub" value="pub" checked><span><b>공개 상담</b><small>답변을 다른 농가도 봅니다</small></span></label>
-                                        <label><input type="radio" name="visibility" id="qna-vis-priv" value="priv"><span><b>비공개 상담</b><small>담당자가 전화로 답변드립니다</small></span></label>
-                                    </div>
-                                    <input type="tel" id="qna-phone" name="phone" maxlength="20" placeholder="연락받을 전화번호 010-0000-0000" inputmode="tel" aria-label="연락받을 전화번호" hidden>
+                                    <div class="qna-st__l"><i>3</i>지역</div>
+                                    <select id="qna-region" name="region" aria-label="지역"><option value="">시·도를 골라 주세요</option><option>경북</option><option>경남</option><option>전남</option><option>전북</option><option>충남</option><option>충북</option><option>강원</option><option>경기</option><option>제주</option><option>서울·인천</option><option>부산·대구·울산</option><option>광주·대전·세종</option><option>기타</option></select>
                                     <input type="text" name="website" class="qna-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
                                     <div class="qna-consent">
-                                        <label class="qna-agree"><input type="checkbox" id="qna-age"><span>만 14세 이상입니다. <small>만 14세 미만은 <a href="tel:+82547629691">전화</a>로 문의해 주십시오.</small></span></label>
-                                        <label class="qna-agree"><input type="checkbox" id="qna-agree"><span><b>[필수] 개인정보 수집·이용에 동의합니다.</b></span></label>
                                         <dl class="qna-privacy">
-                                            <dt>목적</dt><dd>재배상담 답변, 이어지는 상담 응대, 반복 등록 방지</dd>
-                                            <dt>항목</dt><dd>이름 또는 농장명, 지역, 작물, 문의 내용, 접속 주소(IP) 변환값, 비공개 상담 시 전화번호<br>적어 주신 경우: 사진, 토양검정 결과, 궁금한 제품</dd>
-                                            <dt>보관 기간</dt><dd><strong>전화번호는 통화를 마치면 바로 지우며, 길어도 접수 후 30일. 이름·지역·사진은 접수 후 1년. 접속 주소 변환값은 1일.</strong></dd>
-                                            <dt>공개 범위</dt><dd>공개 상담은 가린 이름, 지역, 작물, 문의 내용, 토양검정 결과와 답변이 홈페이지에 보이며, 사진도 함께 보일 수 있습니다. 1년이 지나면 이름·지역·사진을 지우고 문의 내용과 답변만 남깁니다.</dd>
+                                            <dt>공개</dt><dd><strong>담당자가 확인하고 답변한 질문만 홈페이지에 공개합니다.</strong> 작물, 지역, 질문, 토양검정 수치와 답변이 보입니다.</dd>
+                                            <dt>고침</dt><dd>개인정보가 있으면 가리고 공개합니다. 광고, 비방, 재배와 관계없는 글은 공개하지 않습니다.</dd>
+                                            <dt>삭제</dt><dd>언제든지 접수번호를 알려 주시면 지워 드립니다. <a href="tel:+82547629691">(054) 762-9691~2</a></dd>
+                                            <dt>접속 정보</dt><dd>반복 등록을 막기 위해 접속 주소(IP)를 알아볼 수 없게 바꾼 값을 질문과 따로 하루 동안만 보관합니다. <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></dd>
                                         </dl>
-                                        <label class="qna-agree"><input type="checkbox" id="qna-overseas"><span><b>[필수] 개인정보 국외 보관에 동의합니다.</b></span></label>
-                                        <dl class="qna-privacy">
-                                            <dt>받는 곳</dt><dd>Cloudflare, Inc. (dpo@cloudflare.com)</dd>
-                                            <dt>국가</dt><dd>미국 및 아시아·태평양 등 Cloudflare 데이터센터가 있는 국가</dd>
-                                            <dt>항목</dt><dd>위 수집 항목 전체</dd>
-                                            <dt>시기·방법</dt><dd>상담을 접수할 때 인터넷으로 암호화하여 전송</dd>
-                                            <dt>목적·기간</dt><dd><strong>홈페이지 운영과 상담 자료 보관, 위 보관 기간까지</strong></dd>
-                                        </dl>
-                                        <p class="qna-hint">두 가지 모두 동의하지 않으실 수 있습니다. 이 경우 온라인 접수는 할 수 없으며, 전화 <a href="tel:+82547629691">(054) 762-9691~2</a>로 똑같이 상담해 드립니다. 자세한 내용은 <a href="../privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 있습니다.</p>
+                                        <label class="qna-agree"><input type="checkbox" id="qna-agree"><span><b>질문에 개인정보를 적지 않았으며, 위와 같이 공개되는 것에 동의합니다.</b></span></label>
                                     </div>
                                 </div>
-                                <div class="qna-note">재배 환경에 따라 결과가 다를 수 있습니다. 병해충이 의심되면 농업기술센터 진단을 받아 주십시오. 당사 제품은 비료·토양개량제이며 농약이 아닙니다.</div>
-                                <button class="qna-btn" type="submit" data-qna-submit disabled>상담 접수하기</button>
+                                <div class="qna-note">답변은 글만 보고 드리는 일반 안내이며, 현장 진단이나 토양검정 처방을 대신하지 않습니다. 병해충이 의심되면 농업기술센터 진단을 받아 주십시오. 급하시면 전화로 문의해 주십시오. 당사 제품은 비료·토양개량제이며 농약이 아닙니다.</div>
+                                <button class="qna-btn" type="submit" data-qna-submit disabled>질문 접수하기</button>
                                 <p class="qna-msg" data-qna-msg role="status" aria-live="polite"></p>
                             </form>
                         </aside>

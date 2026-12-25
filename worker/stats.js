@@ -57,7 +57,7 @@ export const STATS_TABLES = [
   )`
 ];
 
-const dayOf = ms => new Date(ms + 9 * 3600_000).toISOString().slice(0, 10);
+export const dayOf = ms => new Date(ms + 9 * 3600_000).toISOString().slice(0, 10);
 const shiftDay = (day, n) => new Date(Date.parse(day) + n * 86400_000).toISOString().slice(0, 10);
 
 /** 기록을 남기고 항상 204를 돌려줍니다. */
@@ -132,7 +132,7 @@ export async function track(request, env, url, sha256) {
 }
 
 /** 날마다 바뀌는 임의 값. 날이 바뀌면 전날 값과 방문자 암호값을 지웁니다. */
-async function saltFor(db, day) {
+export async function saltFor(db, day) {
   const key = `stat_salt_${day}`;
   let row = await db.prepare('SELECT v FROM kv WHERE k = ?').bind(key).first();
   if (row) return row.v;

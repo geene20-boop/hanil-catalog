@@ -2,9 +2,8 @@
  * 한일씨앤에스 전자카탈로그 - Q&A 재배상담 API
  *
  * 공개 API
- *   GET  /api/qna              공개 목록 (이름은 가림, 연락처는 절대 내보내지 않음)
- *   POST /api/qna              상담 접수 (multipart/form-data, 사진 최대 3장)
- *   GET  /api/qna/photo/:id    담당자가 '사진 공개'로 둔 답변완료 상담의 사진
+ *   GET  /api/qna              담당자가 확인하고 답변한 질문만 공개 (이름·연락처·사진 없음)
+ *   POST /api/qna              익명 질문 접수. 이름·연락처·사진을 받지 않고, 전화번호 등이 있으면 거절
  *
  * 담당자 API (로그인 필요)
  *   POST /api/admin/login · /api/admin/logout · GET /api/admin/me
@@ -22,7 +21,7 @@
  * - ADMIN_ID 등록 전에는 비밀번호만으로 로그인합니다.
  */
 
-import { STATS_TABLES, track, report } from './stats.js';
+import { STATS_TABLES, track, report, saltFor, dayOf } from './stats.js';
 import { purge, phoneUntil } from './retention.js';
 
 const CROPS = ['벼', '고추', '사과', '배', '복숭아', '포도', '시설채소', '기타'];
@@ -40,8 +39,6 @@ const PRODUCTS = {
 // 비료관리법상 비료 광고에 쓸 수 없는 표현 (답변 게시 전 차단)
 const BANNED = ['방제', '예방', '치료', '살균', '살충', '특효', '완치', '100%'];
 
-const MAX_PHOTOS = 3;
-const MAX_PHOTO_BYTES = 1_500_000;
 const SESSION_HOURS = 12;
 const COOKIE = 'hanil_qna_admin';
 
@@ -83,8 +80,7 @@ async function route(request, env, url, ctx) {
   if (ms && m === 'GET') return shortsThumb(ms[1], ctx);
   if (p === '/api/qna' && m === 'GET') return listPublic(env, url);
   if (p === '/api/qna' && m === 'POST') return createQuestion(request, env);
-  let mm = p.match(/^\/api\/qna\/photo\/(\d+)$/);
-  if (mm && m === 'GET') return publicPhoto(env, Number(mm[1]));
+  let mm;
 
   if (p === '/api/stat' && m === 'POST') return track(request, env, url, sha256);
 
@@ -146,6 +142,7 @@ async function ensureSchema(db) {
       ip_hash TEXT NOT NULL,
       at INTEGER NOT NULL
     )`),
+    db.prepare('CREATE TABLE IF NOT EXISTS qna_rate (h TEXT NOT NULL, at INTEGER NOT NULL)'),
     db.prepare('CREATE INDEX IF NOT EXISTS idx_q_created ON questions(created_at)'),
     db.prepare('CREATE INDEX IF NOT EXISTS idx_p_qid ON photos(qid)'),
     db.prepare(`CREATE TABLE IF NOT EXISTS shorts (
@@ -166,32 +163,29 @@ async function ensureSchema(db) {
 /* ───────── 공개 ───────── */
 
 async function listPublic(env) {
-  const { results } = await env.DB.prepare(
-    `SELECT q.*, (SELECT COUNT(*) FROM photos p WHERE p.qid = q.id) AS photo_count
-     FROM questions q WHERE q.hidden = 0 ORDER BY q.id DESC LIMIT 300`
-  ).all();
-  const ids = results.filter(r => r.visibility === 'pub' && r.status === 'done' && r.photo_public).map(r => r.id);
-  const photoMap = await photoIdsFor(env, ids);
-  const items = results.map(r => {
-    if (r.visibility !== 'pub') {
-      return { id: r.id, crop: r.crop, region: r.region, date: kstDate(r.created_at), status: r.status, private: true };
+  const [done, wait] = await env.DB.batch([
+    env.DB.prepare(`SELECT id, created_at, crop, body, region, soil_ph, soil_si, ans_judge, ans_manage, ans_check, ans_product, answered_at
+      FROM questions WHERE visibility = 'pub' AND status = 'done' AND hidden = 0 ORDER BY id DESC LIMIT 300`),
+    env.DB.prepare("SELECT id FROM questions WHERE visibility = 'pub' AND status = 'wait' AND hidden = 0 ORDER BY id DESC LIMIT 50")
+  ]);
+  const items = done.results.map(r => ({
+    id: r.id, crop: r.crop, body: r.body, region: r.region, date: kstDate(r.created_at), status: 'done',
+    soil: (r.soil_ph || r.soil_si) ? { ph: r.soil_ph || '', si: r.soil_si || '' } : null,
+    answer: {
+      judge: r.ans_judge || '', manage: r.ans_manage || '', check: r.ans_check || '',
+      product: r.ans_product && PRODUCTS[r.ans_product] ? { id: r.ans_product, name: PRODUCTS[r.ans_product] } : null,
+      date: r.answered_at ? kstDate(r.answered_at) : ''
     }
-    const item = {
-      id: r.id, crop: r.crop, body: r.body, who: maskName(r.name), region: r.region,
-      date: kstDate(r.created_at), status: r.status, private: false,
-      soil: (r.soil_ph || r.soil_si) ? { ph: r.soil_ph || '', si: r.soil_si || '' } : null
-    };
-    if (r.status === 'done') {
-      item.answer = {
-        judge: r.ans_judge || '', manage: r.ans_manage || '', check: r.ans_check || '',
-        product: r.ans_product && PRODUCTS[r.ans_product] ? { id: r.ans_product, name: PRODUCTS[r.ans_product] } : null,
-        date: r.answered_at ? kstDate(r.answered_at) : ''
-      };
-      item.photos = photoMap[r.id] || [];
-    }
-    return item;
-  });
-  return json({ items }, 200, { 'Cache-Control': 'no-store' });
+  }));
+  return json({ items, waiting: wait.results.map(r => r.id) }, 200, { 'Cache-Control': 'no-store' });
+}
+
+/** 글에 개인을 알아볼 수 있는 번호·주소가 있으면 무엇인지 돌려줍니다. */
+function findPersonal(text) {
+  if (/(?<!\d)(01[016789]|0[2-6][0-9]?|070)[-.\s)]*\d{3,4}[-.\s]*\d{4}(?!\d)/.test(text)) return '전화번호';
+  if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(text)) return '이메일 주소';
+  if (/(?<!\d)\d(?:-?\d){9,}/.test(text)) return '주민등록번호나 계좌번호 같은 긴 번호';
+  return '';
 }
 
 async function photoIdsFor(env, qids) {
@@ -208,7 +202,7 @@ async function createQuestion(request, env) {
   const ct = request.headers.get('content-type') || '';
   if (!ct.includes('multipart/form-data')) throw new HttpError(400, '잘못된 요청입니다.');
   const len = Number(request.headers.get('content-length') || 0);
-  if (len > 6_000_000) throw new HttpError(413, '사진 용량이 너무 큽니다. 사진 수를 줄여 주세요.');
+  if (len > 100_000) throw new HttpError(413, '내용이 너무 깁니다. 사진은 받지 않으니 글로만 적어 주세요.');
 
   const form = await request.formData();
   const get = k => String(form.get(k) || '').trim();
@@ -220,72 +214,40 @@ async function createQuestion(request, env) {
 
   const crop = get('crop');
   const body = get('body');
-  const name = get('name');
   const region = get('region');
-  const visibility = get('visibility') === 'priv' ? 'priv' : 'pub';
-  const phone = get('phone');
   const product = get('product');
   const ph = get('soil_ph');
   const si = get('soil_si');
 
+  if (get('agree_public') !== 'yes') throw new HttpError(400, '공개 안내에 동의해 주세요. 칸이 보이지 않으면 화면을 새로 고쳐 주세요.');
   if (!CROPS.includes(crop)) throw new HttpError(400, '작물을 골라 주세요.');
-  if (body.length < 5) throw new HttpError(400, '문의 내용을 5자 이상 적어 주세요.');
-  if (body.length > 2000) throw new HttpError(400, '문의 내용은 2,000자 이내로 적어 주세요.');
-  if (!name || name.length > 30) throw new HttpError(400, '이름 또는 농장명을 30자 이내로 적어 주세요.');
+  if (body.length < 5) throw new HttpError(400, '질문을 5자 이상 적어 주세요.');
+  if (body.length > 2000) throw new HttpError(400, '질문은 2,000자 이내로 적어 주세요.');
   if (!REGIONS.includes(region)) throw new HttpError(400, '지역을 골라 주세요.');
-  if (get('agree') !== 'yes') throw new HttpError(400, '개인정보 수집·이용에 동의해 주세요.');
-  if (get('agree_overseas') !== 'yes') throw new HttpError(400, '개인정보 국외 보관에 동의해 주세요. 동의하지 않으시면 전화로 상담해 드립니다.');
-  if (get('age14') !== 'yes') throw new HttpError(400, '만 14세 이상인지 확인해 주세요. 만 14세 미만은 전화로 상담해 드립니다.');
-  if (visibility === 'pub' && /(01[016789]|0[2-6][0-9]?|070)[-.\s)]*\d{3,4}[-.\s]*\d{4}(?!\d)/.test(body + ' ' + name)) {
-    throw new HttpError(400, '공개 상담 글에는 전화번호를 적을 수 없습니다. 전화 답변을 원하시면 비공개 상담을 골라 주세요.');
-  }
-  if (visibility === 'priv' && !/^[0-9+\-\s()]{9,20}$/.test(phone)) throw new HttpError(400, '비공개 상담은 연락받을 전화번호가 필요합니다.');
   if (product && !PRODUCTS[product]) throw new HttpError(400, '제품을 다시 골라 주세요.');
   if (ph && !/^\d{1,2}(\.\d{1,2})?$/.test(ph)) throw new HttpError(400, 'pH는 숫자로 적어 주세요. 예: 5.4');
   if (si && !/^\d{1,4}(\.\d{1,2})?$/.test(si)) throw new HttpError(400, '유효규산은 숫자로 적어 주세요. 예: 120');
-  if (/(https?:\/\/|www\.|\.com\b|\.kr\b|\.net\b)/i.test(body + ' ' + name)) {
+  const found = findPersonal(body);
+  if (found) throw new HttpError(400, `질문에 ${found}가 들어 있어 접수하지 않았습니다. 지우고 다시 접수해 주세요.`);
+  if (/(https?:\/\/|www\.|\.com\b|\.kr\b|\.net\b)/i.test(body)) {
     throw new HttpError(400, '인터넷 주소는 적을 수 없습니다. 내용만 적어 주세요.');
   }
 
-  const files = form.getAll('photos').filter(f => f && typeof f === 'object' && f.size > 0);
-  if (files.length > MAX_PHOTOS) throw new HttpError(400, `사진은 ${MAX_PHOTOS}장까지 올릴 수 있습니다.`);
-  const photos = [];
-  for (const f of files) {
-    if (f.size > MAX_PHOTO_BYTES) throw new HttpError(413, '사진 한 장이 너무 큽니다. 다시 골라 주세요.');
-    const buf = new Uint8Array(await f.arrayBuffer());
-    const mime = sniffImage(buf);
-    if (!mime) throw new HttpError(400, '사진은 JPG, PNG, WEBP 파일만 올릴 수 있습니다.');
-    photos.push({ mime, buf });
-  }
+  // 반복 등록 방지: 날마다 바뀌는 값과 섞은 접속 주소를 질문과 따로 두고 하루 안에 지웁니다.
+  const day = dayOf(Date.now());
+  const h = await sha256(`qna|${await saltFor(env.DB, day)}|${request.headers.get('cf-connecting-ip') || ''}`);
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM qna_rate WHERE h = ? AND at > ?').bind(h, Date.now() - 3600_000).first();
+  if (recent.n >= 5) throw new HttpError(429, '짧은 시간에 너무 많이 등록하셨습니다. 1시간 뒤에 다시 시도해 주세요.');
 
-  const ip = request.headers.get('cf-connecting-ip') || '';
-  const ipHash = await sha256(`qna|${ip}`);
-  const recent = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM questions WHERE ip_hash = ? AND created_at > ?`
-  ).bind(ipHash, new Date(Date.now() - 3600_000).toISOString()).first();
-  if (recent && recent.n >= 5) throw new HttpError(429, '짧은 시간에 너무 많이 등록하셨습니다. 1시간 뒤에 다시 시도해 주세요.');
-
-  const now = new Date().toISOString();
-  const res = await env.DB.prepare(
-    `INSERT INTO questions (created_at, crop, body, name, region, phone, soil_ph, soil_si, product, visibility, ip_hash)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).bind(now, crop, body, name, region, visibility === 'priv' ? phone : null, ph || null, si || null, product || null, visibility, ipHash).run();
+  const [res] = await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO questions (created_at, crop, body, name, region, soil_ph, soil_si, product, visibility)
+       VALUES (?, ?, ?, '', ?, ?, ?, ?, 'pub')`
+    ).bind(new Date().toISOString(), crop, body, region, ph || null, si || null, product || null),
+    env.DB.prepare('INSERT INTO qna_rate (h, at) VALUES (?, ?)').bind(h, Date.now())
+  ]);
   const qid = res.meta.last_row_id;
-  if (photos.length) {
-    await env.DB.batch(photos.map(ph2 =>
-      env.DB.prepare('INSERT INTO photos (qid, mime, data, created_at) VALUES (?, ?, ?, ?)').bind(qid, ph2.mime, ph2.buf, now)
-    ));
-  }
   return json({ ok: true, id: qid }, 201);
-}
-
-async function publicPhoto(env, id) {
-  const row = await env.DB.prepare(
-    `SELECT p.mime, p.data FROM photos p JOIN questions q ON q.id = p.qid
-     WHERE p.id = ? AND q.visibility = 'pub' AND q.status = 'done' AND q.hidden = 0 AND q.photo_public = 1`
-  ).bind(id).first();
-  if (!row) throw new HttpError(404, '사진이 없습니다.');
-  return photoResponse(row, 'public, max-age=3600');
 }
 
 /* ───────── 담당자 ───────── */
@@ -355,16 +317,21 @@ async function listAdmin(env) {
 }
 
 async function adminAction(request, env, id, action) {
-  const row = await env.DB.prepare('SELECT id FROM questions WHERE id = ?').bind(id).first();
+  const row = await env.DB.prepare('SELECT id, visibility, body FROM questions WHERE id = ?').bind(id).first();
   if (!row) throw new HttpError(404, '상담을 찾을 수 없습니다.');
 
   if (action === 'answer') {
+    if (row.visibility !== 'pub') throw new HttpError(400, '비공개로 받은 상담은 전화로 답변해 주세요.');
     let b = {};
     try { b = await request.json(); } catch (e) { /* empty */ }
     const judge = String(b.judge || '').trim();
     const manage = String(b.manage || '').trim();
     const check = String(b.check || '').trim();
     const product = String(b.product || '');
+    const body = String(b.body || row.body).trim().slice(0, 2000);
+    if (b.checked !== true) throw new HttpError(400, '게시 전 확인 항목에 표시해 주세요.');
+    const found = findPersonal([body, judge, manage, check].join(' \n '));
+    if (found) throw new HttpError(400, `${found}가 들어 있어 게시하지 않았습니다. 질문이나 답변에서 지워 주세요.`);
     if (!judge || !manage) throw new HttpError(400, '상황 판단과 관리 방법은 꼭 적어 주세요.');
     if ((judge + manage + check).length > 4000) throw new HttpError(400, '답변이 너무 깁니다.');
     if (product && !PRODUCTS[product]) throw new HttpError(400, '제품을 다시 골라 주세요.');
@@ -372,14 +339,14 @@ async function adminAction(request, env, id, action) {
     if (hit.length) throw new HttpError(400, `${hit.join(', ')} 표현은 비료 광고에 쓸 수 없습니다. 고친 뒤 게시해 주세요.`);
     await env.DB.prepare(
       `UPDATE questions SET status = 'done', ans_judge = ?, ans_manage = ?, ans_check = ?, ans_product = ?,
-       answered_at = COALESCE(answered_at, ?), photo_public = ? WHERE id = ?`
-    ).bind(judge, manage, check || null, product || null, new Date().toISOString(), b.photoPublic ? 1 : 0, id).run();
+       answered_at = COALESCE(answered_at, ?), body = ?, photo_public = 0 WHERE id = ?`
+    ).bind(judge, manage, check || null, product || null, new Date().toISOString(), body, id).run();
   } else if (action === 'hide') {
     await env.DB.prepare('UPDATE questions SET hidden = 1 WHERE id = ?').bind(id).run();
   } else if (action === 'show') {
     await env.DB.prepare('UPDATE questions SET hidden = 0 WHERE id = ?').bind(id).run();
   } else if (action === 'clear-phone') {
-    await env.DB.prepare('UPDATE questions SET phone = NULL WHERE id = ?').bind(id).run();
+    await env.DB.prepare("UPDATE questions SET phone = NULL, status = 'done', answered_at = COALESCE(answered_at, ?) WHERE id = ?").bind(new Date().toISOString(), id).run();
   } else if (action === 'delete') {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM photos WHERE qid = ?').bind(id),
@@ -540,24 +507,8 @@ function photoResponse(row, cache) {
   });
 }
 
-function sniffImage(b) {
-  if (b.length > 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) return 'image/jpeg';
-  if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return 'image/png';
-  if (b.length > 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 &&
-      b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return 'image/webp';
-  return null;
-}
-
 function kstDate(iso) {
   return new Date(Date.parse(iso) + 9 * 3600_000).toISOString().slice(0, 10);
-}
-
-function maskName(n) {
-  const s = Array.from(String(n || '').trim());
-  if (!s.length) return '';
-  if (s.length <= 1) return (s[0] || '') + '○';
-  if (s.length === 2) return s[0] + '○';
-  return s[0] + '○'.repeat(s.length - 2) + s[s.length - 1];
 }
 
 async function sha256(text) {
