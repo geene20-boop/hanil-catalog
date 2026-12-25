@@ -459,15 +459,18 @@
         input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
         input.focus();
     }
+    /* 도우미에서 찾은 말도 관리자 화면의 '검색어'에 함께 셉니다. */
+    function logSearch(q, found) { if (window.HanilStat) HanilStat.search(q, found); }
     function answer(q) {
         lastQuery = q;
         if (SYMPTOM.test(q) && !KW.some(function (k) { return k.re.test(q); })) {
             bot(u('symptom'));
-            findQna(q).then(function () { opts([{ t: u('askStaff'), f: staff }, { t: u('home'), f: home, ghost: true }]); });
+            findQna(q).then(function (n) { logSearch(q, n); opts([{ t: u('askStaff'), f: staff }, { t: u('home'), f: home, ghost: true }]); });
             return;
         }
         var hit = KW.filter(function (k) { return k.re.test(q); })[0];
         if (hit) {
+            logSearch(q, 1);
             bot(u(hit.msg));
             if (hit.prod) {
                 var r = RX[hit.crop];
@@ -481,6 +484,7 @@
             return;
         }
         findQna(q).then(function (n) {
+            logSearch(q, n);
             if (!n) bot(u('noMatch'));
             opts([{ t: u('askStaff'), f: staff }, { t: u('home'), f: home, ghost: true }]);
         });

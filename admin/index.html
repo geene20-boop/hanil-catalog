@@ -4,41 +4,82 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="robots" content="noindex, nofollow">
-        <title>재배상담 담당자 | (주)한일씨앤에스</title>
+        <title>관리자 | (주)한일씨앤에스</title>
         <link rel="icon" href="../assets/img/favicon.ico" type="image/x-icon">
         <link rel="stylesheet" href="../assets/css/pretendardvariable.css">
         <link rel="stylesheet" href="../assets/css/qna.css">
-        <style>body{margin:0;background:#E6E6DC;}</style>
+        <link rel="stylesheet" href="../assets/css/admin.css">
     </head>
     <body>
-        <div class="qna qna-admin" data-admin>
-            <form class="qna-login" data-login hidden>
-                <h1>재배상담 담당자</h1>
-                <p>담당자 비밀번호를 입력해 주세요.</p>
-                <input type="password" id="ad-pw" autocomplete="current-password" aria-label="비밀번호" required>
-                <button class="qna-btn" type="submit">들어가기</button>
-                <p class="qna-msg is-err" data-login-msg role="alert"></p>
-            </form>
+        <div data-admin>
+            <div class="ad-login" data-login-wrap hidden>
+                <form data-login>
+                    <img src="../assets/img/logo-color.svg" alt="HANIL" width="120">
+                    <h1>관리자 로그인</h1>
+                    <p>한일씨앤에스 담당자만 들어올 수 있습니다.</p>
+                    <label data-id-row hidden>아이디<input type="text" id="ad-id" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+                    <label>비밀번호<input type="password" id="ad-pw" autocomplete="current-password" required></label>
+                    <button type="submit">로그인</button>
+                    <p class="ad-login__msg" data-login-msg role="alert"></p>
+                    <a href="../index.html">홈페이지로 돌아가기</a>
+                </form>
+            </div>
 
-            <div data-app hidden>
-                <div class="qna-admin__bar">
-                    <h1>재배상담 답변</h1>
-                    <div class="qna-actions">
-                        <div class="qna-seg" role="group" aria-label="상태" data-ad-seg>
-                            <button type="button" data-f="wait" aria-pressed="true">답변 대기</button>
-                            <button type="button" data-f="done" aria-pressed="false">답변 완료</button>
-                            <button type="button" data-f="all" aria-pressed="false">전체</button>
-                        </div>
-                        <a class="qna-btn qna-btn--sm qna-btn--ghost" href="../contactus/qna.html" target="_blank" rel="noopener" style="text-decoration:none">공개 화면 보기</a>
-                        <button class="qna-btn qna-btn--sm qna-btn--ghost" type="button" data-logout>나가기</button>
+            <div class="ad" data-app hidden>
+                <aside class="ad-side">
+                    <nav aria-label="관리자 메뉴">
+                        <a class="ad-side__logo" href="../index.html" target="_blank" rel="noopener"><img src="../assets/img/heaer-logo.svg" alt="홈페이지 열기 (새 창)"></a>
+                        <button type="button" data-to="s-sum">오늘의 요약</button>
+                        <button type="button" data-to="s-term">검색어</button>
+                        <button type="button" data-to="s-time">체류시간</button>
+                        <button type="button" data-to="s-src">들어온 경로</button>
+                        <button type="button" data-to="s-qna">재배상담 <b data-wait hidden></b></button>
+                        <button type="button" class="ad-out" data-logout>로그아웃</button>
+                    </nav>
+                </aside>
+                <main class="ad-main">
+                    <p class="ad-note" data-id-note hidden>관리자 아이디가 아직 등록되지 않아 비밀번호만으로 로그인됩니다. Cloudflare 설정에서 Secret 이름 <b>ADMIN_ID</b>로 등록해 주세요.</p>
+                    <div class="ad-head" id="s-sum">
+                        <div><h1 data-st="headline">방문 통계</h1><small data-st="period"></small></div>
+                        <select data-days aria-label="기간"><option value="7">최근 7일</option><option value="30" selected>최근 30일</option><option value="90">최근 90일</option></select>
                     </div>
-                </div>
-                <div class="qna-ad">
-                    <div class="qna-ad__list" data-ad-list></div>
-                    <div class="qna-ad__main" data-ad-main><p class="qna-hint">왼쪽에서 상담을 골라 주세요.</p></div>
-                </div>
+                    <p class="ad-note" data-st="error" role="alert" hidden></p>
+                    <section class="ad-big" aria-label="방문 요약">
+                        <div class="ad-nums" data-st="nums"></div>
+                        <p>일별 방문 횟수</p>
+                        <div class="ad-chart" data-st="chart"></div>
+                        <details><summary>표로 보기</summary><div class="ad-scroll" data-st="table"></div></details>
+                    </section>
+                    <section class="ad-pn"><h2>지금 살펴보실 일</h2><ul class="ad-todo" data-st="todo"></ul></section>
+                    <div class="ad-two">
+                        <section class="ad-pn" id="s-term"><h2>방문자가 검색한 말</h2><p>검색창과 흙 상담 도우미에 입력한 횟수입니다.</p><div data-st="terms"></div></section>
+                        <section class="ad-pn" id="s-time"><h2>페이지별 평균 체류시간</h2><p>화면을 보고 있던 시간만 잽니다.</p><div data-st="pages"></div></section>
+                    </div>
+                    <section class="ad-pn" id="s-src"><h2>어디에서 들어왔나</h2><p>전체 방문 중 비율입니다.</p><div data-st="sources"></div></section>
+                    <section class="ad-pn" id="s-qna">
+                        <div class="qna qna-admin">
+                            <div class="qna-admin__bar">
+                                <h2>재배상담</h2>
+                                <div class="qna-actions">
+                                    <div class="qna-seg" role="group" aria-label="상태" data-ad-seg>
+                                        <button type="button" data-f="wait" aria-pressed="true">답변 대기</button>
+                                        <button type="button" data-f="done" aria-pressed="false">답변 완료</button>
+                                        <button type="button" data-f="all" aria-pressed="false">전체</button>
+                                    </div>
+                                    <a class="qna-btn qna-btn--sm qna-btn--ghost" href="../contactus/qna.html" target="_blank" rel="noopener" style="text-decoration:none">공개 화면 보기</a>
+                                </div>
+                            </div>
+                            <div class="qna-ad">
+                                <div class="qna-ad__list" data-ad-list></div>
+                                <div class="qna-ad__main" data-ad-main><p class="qna-hint">왼쪽에서 상담을 골라 주세요.</p></div>
+                            </div>
+                        </div>
+                    </section>
+                    <p class="ad-foot">관리자로 로그인한 이 기기의 방문은 통계에 넣지 않습니다. 검색 로봇의 방문도 뺍니다.</p>
+                </main>
             </div>
         </div>
+        <script src="../assets/js/admin-stats.js"></script>
         <script src="../assets/js/qna-admin.js"></script>
     </body>
 </html>

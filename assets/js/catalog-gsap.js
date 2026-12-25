@@ -94,7 +94,7 @@
             gsap.set(frame, { opacity: 0, inset: '0px', borderRadius: '0px' });
         }
 
-        var tl = gsap.timeline({ delay: 1, defaults: { ease: 'power3.out' } });
+        var tl = gsap.timeline({ delay: 0.1, defaults: { ease: 'power3.out' } });
         if (overlay) {
             tl.to(overlay, { opacity: 1, duration: 1.1, ease: 'power2.out' }, 0);
         }

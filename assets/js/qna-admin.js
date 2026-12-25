@@ -1,4 +1,4 @@
-/* 재배상담 담당자 화면 (admin/index.html) */
+/* 관리자 로그인과 재배상담 답변 (admin/index.html). 방문 통계는 admin-stats.js */
 (function () {
     'use strict';
 
@@ -38,20 +38,31 @@
 
     /* ── 로그인 ── */
     var loginForm = $('[data-login]');
+    var needId = false;
+    function setNeedId(on) {
+        needId = on;
+        $('[data-id-row]').hidden = !on;
+        $('#ad-id').required = on;
+        $('[data-id-note]').hidden = on;
+    }
     function showLogin(msg) {
         $('[data-app]').hidden = true;
-        loginForm.hidden = false;
+        $('[data-login-wrap]').hidden = false;
         $('[data-login-msg]').textContent = msg || '';
-        $('#ad-pw').focus();
+        $(needId && !$('#ad-id').value ? '#ad-id' : '#ad-pw').focus();
     }
     loginForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        api('/api/admin/login', { method: 'POST', body: { password: $('#ad-pw').value } })
-            .then(function () { $('#ad-pw').value = ''; loginForm.hidden = true; start(); })
-            .catch(function (err) { $('[data-login-msg]').textContent = err.message; });
+        var btn = loginForm.querySelector('button');
+        btn.disabled = true;
+        $('[data-login-msg]').textContent = '';
+        api('/api/admin/login', { method: 'POST', body: { id: $('#ad-id').value, password: $('#ad-pw').value } })
+            .then(function () { $('#ad-pw').value = ''; start(); })
+            .catch(function (err) { $('[data-login-msg]').textContent = err.message; })
+            .then(function () { btn.disabled = false; });
     });
     $('[data-logout]').addEventListener('click', function () {
-        api('/api/admin/logout', { method: 'POST' }).then(function () { showLogin('나갔습니다.'); });
+        api('/api/admin/logout', { method: 'POST' }).then(function () { showLogin('로그아웃했습니다.'); });
     });
 
     /* ── 목록 ── */
@@ -191,17 +202,23 @@
             state.items = d.items || [];
             state.products = d.products || {};
             state.banned = d.banned || [];
+            HanilAdmin.setWaiting(state.items.filter(function (it) { return it.status !== 'done' && !it.hidden; }).length);
             drawList();
             drawMain();
         });
     }
 
     function start() {
+        $('[data-login-wrap]').hidden = true;
         $('[data-app]').hidden = false;
+        /* 담당자가 홈페이지를 볼 때 방문 통계에 섞이지 않게 표시해 둡니다 (site-common.js) */
+        try { localStorage.setItem('hanil-staff', '1'); } catch (e) { /* 저장이 막힌 브라우저 */ }
+        HanilAdmin.start(api);
         refresh().catch(function (err) { showLogin(err.message); });
     }
 
     api('/api/admin/me').then(function (d) {
+        setNeedId(!!d.needId);
         if (!d.configured) {
             showLogin('담당자 비밀번호가 아직 등록되지 않았습니다. Cloudflare 설정에서 ADMIN_PASSWORD를 먼저 등록해 주세요.');
             return;

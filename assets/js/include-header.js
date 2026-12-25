@@ -62,234 +62,103 @@
         link.setAttribute('data-pretendard-file', '1');
         document.head.appendChild(link);
     })();
+    /* ── 메뉴 구성 ─────────────────────────────────────────────
+     * 메뉴를 바꿀 때는 이 목록만 고치면 PC 상단·휴대폰 하단 메뉴가 함께 바뀝니다. */
+    var NAV = [
+        { id: 'products', i18n: 'nav.products', label: '제품소개', tab: 'nav.tabProducts', tabLabel: '제품', mega: true, links: [
+            { href: 'products/products-line.html', i18n: 'nav.productsLine', label: '토양개량제', items: [
+                { modal: 'silicate-fertilizer', img: 'product-line-01-01.png', i18n: 'productsLine.item1Name', label: '입상규산질 비료' },
+                { modal: 'limestone-fertilizer', img: 'product-line-01-02.png', i18n: 'productsLine.item2Name', label: '입상석회고토 비료' },
+                { modal: 'calcium-sulfur-fertilizer', img: 'or-03.png', i18n: 'productsLine.item3Name', label: '칼슘유황비료' }
+            ] },
+            { href: 'products/organic.html', i18n: 'nav.organic', label: '유기농업자재', items: [
+                { modal: 'organic-silicate', img: 'or-01.png', i18n: 'organic.item1Name', label: '생생나라 규산' },
+                { modal: 'organic-limestone', img: 'or-02.png', i18n: 'organic.item2Name', label: '생생나라 석회고토' },
+                { modal: 'organic-mag-sulfur', img: 'mag-01.png', i18n: 'organic.item3Name', label: '생생황 마그유황칼슘' }
+            ] },
+            { href: 'products/vita.html', i18n: 'nav.vita', label: '미량요소복합비료', items: [
+                { modal: 'vita-40', img: 'vita-40.png', i18n: 'vita.item1Name', label: '생생비타 40' },
+                { modal: 'vita-gold', img: 'vita-allinone.png', i18n: 'vita.item2Name', label: '생생비타 올인원' }
+            ] }
+        ] },
+        { id: 'tech', i18n: 'nav.tech', label: '사용가이드', tab: 'nav.tabTech', tabLabel: '가이드', links: [
+            { href: 'technical/crop-solutions.html', i18n: 'nav.cropSolutions', label: '작물 솔루션' },
+            { href: 'technical/prescription-01.html', i18n: 'nav.prescription01', label: '수도작 핵심처방' },
+            { href: 'technical/prescription-02.html', i18n: 'nav.prescription02', label: '밭작물 맞춤 처방' },
+            { href: 'technical/prescription-03.html', i18n: 'nav.prescription03', label: '과수·시설재배 전용' },
+            { href: 'technical/guide.html', i18n: 'nav.guide', label: '사용 가이드' },
+            { calc: 'farm-fertilizer', i18n: 'nav.calcFarmShort', label: '시비량 계산', aria: 'nav.calcFarm' },
+            { calc: 'vita-dilution', i18n: 'nav.calcVitaShort', label: '희석량 계산', aria: 'nav.calcVita' },
+            { calc: 'orchard-profit', i18n: 'nav.calcOrchardShort', label: '과수 수익 계산', aria: 'nav.calcOrchard' }
+        ] },
+        { id: 'gov', i18n: 'nav.government', label: '정부지원', tab: 'nav.tabGov', tabLabel: '지원', links: [
+            { href: 'technical/government.html', i18n: 'nav.government', label: '정부지원' }
+        ] },
+        { id: 'contact', i18n: 'nav.contact', label: '상담문의', tab: 'nav.tabContactShort', tabLabel: '상담', links: [
+            { href: 'contactus/contact-us.html', i18n: 'nav.contact', label: '상담문의' },
+            { href: 'contactus/qna.html', i18n: 'nav.qna', label: 'Q&amp;A 재배상담' },
+            { helper: true, i18n: 'nav.helper', label: '흙 상담 도우미' }
+        ] },
+        { id: 'company', i18n: 'nav.company', label: '회사소개', tab: 'nav.tabCompany', tabLabel: '회사', links: [
+            { href: 'company/greeting.html', i18n: 'nav.greeting', label: '인사말' },
+            { href: 'company/history.html', i18n: 'nav.history', label: '연혁' },
+            { href: 'company/certification.html', i18n: 'nav.certification', label: '인증서 및 특허' },
+            { href: 'company/facility.html', i18n: 'nav.facility', label: '설비현황' },
+            { href: 'export/global-exprot.html', i18n: 'nav.globalExport', label: '글로벌 수출' }
+        ] }
+    ];
 
-    var ARROW_HTML = '\
-<div class="catalog-nav-arrow max-md:hidden fixed left-[20px] max-lg:left-[10px] top-1/2 -translate-y-1/2 w-[64px] h-[64px] max-lg:w-[48px] max-lg:h-[48px] rounded-full border-2 border-white bg-black/30 backdrop-blur-md hover:bg-[#22703C] hover:border-[#22703C] transition-colors duration-300 flex items-center justify-center z-[9999] cursor-pointer" data-nav="prev" role="button" aria-label="이전 페이지" data-i18n-aria="nav.prevPage" tabindex="0">\
-    <img src="' + R + 'assets/img/arrow-left.svg" alt="left" class="w-[24px] h-[24px] max-lg:w-[18px] max-lg:h-[18px]">\
-</div>\
-<div class="catalog-nav-arrow max-md:hidden fixed right-[20px] max-lg:right-[10px] top-1/2 -translate-y-1/2 w-[64px] h-[64px] max-lg:w-[48px] max-lg:h-[48px] rounded-full border-2 border-white bg-black/30 backdrop-blur-md hover:bg-[#22703C] hover:border-[#22703C] transition-colors duration-300 flex items-center justify-center z-[9999] cursor-pointer" data-nav="next" role="button" aria-label="다음 페이지" data-i18n-aria="nav.nextPage" tabindex="0">\
-    <img src="' + R + 'assets/img/arrow-right.svg" alt="right" class="w-[24px] h-[24px] max-lg:w-[18px] max-lg:h-[18px]">\
-</div>';
+    /* 지금 보고 있는 페이지 (Cloudflare는 주소에서 .html을 뺍니다) */
+    var currentPage = (function () {
+        var file = decodeURIComponent(location.pathname || '').replace(/\\/g, '/').toLowerCase().split('/').pop() || '';
+        return file && file.indexOf('.') === -1 ? file + '.html' : file;
+    })();
+    function isCurrent(link) { return !!link.href && link.href.split('/').pop() === currentPage; }
+    var section = NAV.filter(function (n) { return n.links.some(isCurrent); })[0] || null;
 
-    var HEADER_HTML = '\
-<header class="w-[calc(100%-20px)] max-lg:w-full max-w-[1200px] mx-auto max-lg:mx-0 mt-[20px] max-lg:mt-0 fixed left-1/2 -translate-x-1/2 max-lg:left-0 max-lg:translate-x-0 bg-white px-[20px] max-md:px-[14px] flex justify-between items-stretch h-full max-h-[50px] z-[9999]">\
-    <div class="logo-wrap flex items-center shrink-0">\
-        <a href="' + R + 'index.html" class="flex py-[8px]">\
-            <img src="' + R + 'assets/img/heaer-logo.svg" alt="logo" class="h-[34px] w-auto">\
-        </a>\
-    </div>\
-    <div class="menu-wrap flex gap-[20px] max-xl:gap-[10px] max-lg:hidden">\
-                <div class="group flex items-center" data-menu="company">\
-            <a href="' + R + 'company/greeting.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.company">회사소개</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'company/greeting.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="greeting.html" data-i18n="nav.greeting">인사말</a>\
-                    <a href="' + R + 'company/history.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="history.html" data-i18n="nav.history">연혁</a>\
-            </div>\
-        </div>\
-        <div class="group flex items-center" data-menu="plant">\
-            <a href="' + R + 'company/certification.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.plant">특허 및 설비</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'company/certification.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="certification.html" data-i18n="nav.certification">인증서 및 특허</a>\
-                    <a href="' + R + 'company/facility.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="facility.html" data-i18n="nav.facility">설비현황</a>\
-            </div>\
-        </div>\
-        <div class="group flex items-center" data-menu="products">\
-            <a href="' + R + 'products/products-line.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.products">제품소개</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'products/products-line.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="products-line.html" data-i18n="nav.productsLine">토양개량제</a>\
-                    <a href="' + R + 'products/organic.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="organic.html" data-i18n="nav.organic">유기농업자재</a>\
-                    <a href="' + R + 'products/vita.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="vita.html" data-i18n="nav.vita">미량요소복합비료</a>\
-            </div>\
-        </div>\
-        <div class="group flex items-center" data-menu="tech">\
-            <a href="' + R + 'technical/crop-solutions.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.tech">사용가이드</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'technical/crop-solutions.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="crop-solutions.html" data-i18n="nav.cropSolutions">작물 솔루션</a>\
-                    <a href="' + R + 'technical/guide.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="guide.html" data-i18n="nav.guide">사용 가이드</a>\
-                    <a href="' + R + 'technical/prescription-01.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="prescription-01.html" data-i18n="nav.prescription01">수도작 핵심처방</a>\
-                    <a href="' + R + 'technical/prescription-02.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="prescription-02.html" data-i18n="nav.prescription02">밭작물 맞춤 처방</a>\
-                    <a href="' + R + 'technical/prescription-03.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="prescription-03.html" data-i18n="nav.prescription03">과수·시설재배 전용</a>\
-                    <a href="' + R + 'technical/government.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="government.html" data-i18n="nav.government">정부지원</a>\
-            </div>\
-        </div>\
-        <div class="group flex items-center" data-menu="export">\
-            <a href="' + R + 'export/global-exprot.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.export">수출현황</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'export/global-exprot.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="global-exprot.html" data-i18n="nav.globalExport">글로벌 수출</a>\
-            </div>\
-        </div>\
-        <div class="group flex items-center" data-menu="contact">\
-            <a href="' + R + 'contactus/contact-us.html" class="text-base max-xl:text-sm font-semibold text-gray-400 h-full flex items-center px-[10px] max-xl:px-[6px] text-center mx-auto w-full group-hover:text-[#0C5625] "><span data-i18n="nav.contact">상담문의</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block ml-[4px] group-hover:rotate-180"><polyline points="6 9 12 15 18 9"></polyline></svg></a>\
-            <div class="catalog-top-subnav absolute top-full left-0 w-full flex flex-row flex-nowrap gap-[20px] max-xl:gap-[12px] justify-center bg-[#F0F5ED] py-[10px] px-[15px] rounded-b-[25px] rounded-t-none z-[9999] opacity-0 invisible group-hover:opacity-100 group-hover:visible">\
-                                    <a href="' + R + 'contactus/contact-us.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="contact-us.html" data-i18n="nav.contact">상담문의</a>\
-                    <a href="' + R + 'contactus/qna.html" class="text-base max-xl:text-sm font-semibold text-gray-400 whitespace-nowrap hover:text-[#0C5625]" data-page="qna.html" data-i18n="nav.qna">Q&amp;A 재배상담</a>\
-            </div>\
-        </div>\
-    </div>\
-    <div class="header-tools flex items-center gap-[8px] max-md:gap-[6px] shrink-0">\
-        <div class="contact_us flex items-center gap-[6px] max-lg:hidden text-[#154624]">\
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" class="w-[14px] h-[14px] shrink-0"><path d="M11.3 12C9.91111 12 8.53889 11.6972 7.18333 11.0917C5.82778 10.4861 4.59444 9.62778 3.48333 8.51667C2.37222 7.40556 1.51389 6.17222 0.908333 4.81667C0.302778 3.46111 0 2.08889 0 0.7C0 0.5 0.0666667 0.333333 0.2 0.2C0.333333 0.0666667 0.5 0 0.7 0H3.4C3.55556 0 3.69444 0.0527778 3.81667 0.158333C3.93889 0.263889 4.01111 0.388889 4.03333 0.533333L4.46667 2.86667C4.48889 3.04444 4.48333 3.19444 4.45 3.31667C4.41667 3.43889 4.35556 3.54444 4.26667 3.63333L2.65 5.26667C2.87222 5.67778 3.13611 6.075 3.44167 6.45833C3.74722 6.84167 4.08333 7.21111 4.45 7.56667C4.79444 7.91111 5.15556 8.23056 5.53333 8.525C5.91111 8.81944 6.31111 9.08889 6.73333 9.33333L8.3 7.76667C8.4 7.66667 8.53056 7.59167 8.69167 7.54167C8.85278 7.49167 9.01111 7.47778 9.16667 7.5L11.4667 7.96667C11.6222 8.01111 11.75 8.09167 11.85 8.20833C11.95 8.325 12 8.45556 12 8.6V11.3C12 11.5 11.9333 11.6667 11.8 11.8C11.6667 11.9333 11.5 12 11.3 12Z"/></svg>\
-            <a href="tel:0547629691" class="text-sm text-[#154624] font-semibold leading-none whitespace-nowrap" data-i18n="nav.phone" data-i18n-href="nav.phoneHref">054 -762 -9691</a>\
-            <a href="https://www.youtube.com/@hanilcns" target="_blank" rel="noopener" class="yt-channel-btn" aria-label="한일씨앤에스 YouTube 채널 (새 창)" data-i18n-aria="nav.youtubeAria"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>흙 이야기</a>\
-        </div>\
-        <div class="lang-wrap" data-lang-wrap>\
-        <div data-lang-switch data-lang-theme="header" role="group" aria-label="언어 선택" class="inline-flex items-center gap-[2px] p-[3px] rounded-full bg-[#F0F5ED] border border-[#154624]/10">\
-            <button type="button" data-lang="ko" aria-pressed="true" class="min-w-[36px] h-[28px] px-[10px] rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 bg-[#0C5625] text-white">KO</button>\
-            <button type="button" data-lang="en" aria-pressed="false" class="min-w-[36px] h-[28px] px-[10px] rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 text-gray-400 hover:text-[#0C5625]">EN</button>\
-            <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" class="min-w-[36px] h-[28px] px-[10px] rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 text-gray-400 hover:text-[#0C5625]">中文</button>\
-            <button type="button" data-lang="vi" lang="vi" aria-pressed="false" class="min-w-[36px] h-[28px] px-[10px] rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 text-gray-400 hover:text-[#0C5625]">VI</button>\
-        </div>\
-        </div>\
-        <a href="tel:0547629691" class="header-tool-btn lg:hidden" aria-label="전화 걸기 054-762-9691" title="054-762-9691" data-i18n-href="nav.phoneHref" data-i18n-aria="nav.phoneAria" data-i18n-title="nav.phone">\
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" class="w-[16px] h-[16px]"><path d="M11.3 12C9.91111 12 8.53889 11.6972 7.18333 11.0917C5.82778 10.4861 4.59444 9.62778 3.48333 8.51667C2.37222 7.40556 1.51389 6.17222 0.908333 4.81667C0.302778 3.46111 0 2.08889 0 0.7C0 0.5 0.0666667 0.333333 0.2 0.2C0.333333 0.0666667 0.5 0 0.7 0H3.4C3.55556 0 3.69444 0.0527778 3.81667 0.158333C3.93889 0.263889 4.01111 0.388889 4.03333 0.533333L4.46667 2.86667C4.48889 3.04444 4.48333 3.19444 4.45 3.31667C4.41667 3.43889 4.35556 3.54444 4.26667 3.63333L2.65 5.26667C2.87222 5.67778 3.13611 6.075 3.44167 6.45833C3.74722 6.84167 4.08333 7.21111 4.45 7.56667C4.79444 7.91111 5.15556 8.23056 5.53333 8.525C5.91111 8.81944 6.31111 9.08889 6.73333 9.33333L8.3 7.76667C8.4 7.66667 8.53056 7.59167 8.69167 7.54167C8.85278 7.49167 9.01111 7.47778 9.16667 7.5L11.4667 7.96667C11.6222 8.01111 11.75 8.09167 11.85 8.20833C11.95 8.325 12 8.45556 12 8.6V11.3C12 11.5 11.9333 11.6667 11.8 11.8C11.6667 11.9333 11.5 12 11.3 12Z"/></svg>\
-        </a>\
-        <a href="#" class="header-tool-btn header-calc-btn" data-catalog-modal="farm-fertilizer" title="내 농가 맞춤 시비량 자동 계산기" aria-label="내 농가 맞춤 시비량 자동 계산기" data-i18n-title="nav.calcFarm" data-i18n-aria="nav.calcFarm">\
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>\
-        </a>\
-        <a href="#" class="header-tool-btn header-calc-btn" data-catalog-modal="orchard-profit" title="인회농장 기반 과수원 예상 수익 산출기" aria-label="인회농장 기반 과수원 예상 수익 산출기" data-i18n-title="nav.calcOrchard" data-i18n-aria="nav.calcOrchard">\
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>\
-        </a>\
-        <a href="#" class="header-tool-btn header-calc-btn" data-catalog-modal="vita-dilution" title="생생비타40 희석량 계산기" aria-label="생생비타40 희석량 계산기" data-i18n-title="nav.calcVita" data-i18n-aria="nav.calcVita">\
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>\
-        </a>\
-    </div>\
-</header>\
-<nav class="catalog-calc-nav" id="catalog-calc-nav" aria-label="계산기 메뉴" data-i18n-aria="nav.calcMenuAria">\
-    <a href="#" class="catalog-calc-btn" data-catalog-modal="farm-fertilizer" title="내 농가 맞춤 시비량 자동 계산기" aria-label="내 농가 맞춤 시비량 자동 계산기" data-i18n-title="nav.calcFarm" data-i18n-aria="nav.calcFarm">\
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>\
-        <span class="catalog-calc-label" data-i18n="nav.calcFarm">내 농가 맞춤 시비량 자동 계산기</span>\
-    </a>\
-    <a href="#" class="catalog-calc-btn" data-catalog-modal="orchard-profit" title="인회농장 기반 과수원 예상 수익 산출기" aria-label="인회농장 기반 과수원 예상 수익 산출기" data-i18n-title="nav.calcOrchard" data-i18n-aria="nav.calcOrchard">\
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>\
-        <span class="catalog-calc-label" data-i18n="nav.calcOrchard">인회농장 기반 과수원 예상 수익 산출기</span>\
-    </a>\
-    <a href="#" class="catalog-calc-btn" data-catalog-modal="vita-dilution" title="생생비타40 희석량 계산기" aria-label="생생비타40 희석량 계산기" data-i18n-title="nav.calcVita" data-i18n-aria="nav.calcVita">\
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>\
-        <span class="catalog-calc-label" data-i18n="nav.calcVita">생생비타40 희석량 계산기</span>\
-    </a>\
-</nav>\
-<div class="catalog-mobile-nav" id="catalog-mobile-nav">\
-    <div class="catalog-subnav swiper" id="catalog-subnav" hidden>\
-        <div class="swiper-wrapper" id="catalog-subnav-track"></div>\
-    </div>\
-    <nav class="catalog-tabbar" id="catalog-tabbar" aria-label="하단 메뉴" data-i18n-aria="nav.tabbarAria">\
-        <button type="button" class="catalog-tab" data-tab="company">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 4 9v12h5v-6h6v6h5V9l-8-6z"/></svg>\
-            <span data-i18n="nav.tabCompany">회사</span>\
-        </button>\
-        <button type="button" class="catalog-tab" data-tab="plant">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 21V8l7-4v4h11v13H3zm2-2h4v-3H5v3zm0-5h4v-3H5v3zm6 5h4v-3h-4v3zm0-5h4v-3h-4v3zm6 5h4v-3h-4v3zm0-5h4V9h-4v5z"/></svg>\
-            <span data-i18n="nav.tabPlant">설비</span>\
-        </button>\
-        <button type="button" class="catalog-tab" data-tab="products">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.89 1.45a2 2 0 0 0-1.78 0l-8 4A2 2 0 0 0 2 7.24v9.52a2 2 0 0 0 1.11 1.79l8 4a2 2 0 0 0 1.78 0l8-4A2 2 0 0 0 22 16.76V7.24a2 2 0 0 0-1.11-1.79l-8-4zM12 4.18l6.39 3.2L12 10.56 5.61 7.38 12 4.18zm-7 5.4 6 3v7.24l-6-3V9.58zm8 10.24V12.58l6-3v7.24l-6 3z"/></svg>\
-            <span data-i18n="nav.tabProducts">제품</span>\
-        </button>\
-        <button type="button" class="catalog-tab" data-tab="tech">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.07 7.07 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.65 8.84a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.77 14.52a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.4.31.61.22l2.39-.96c.5.39 1.04.7 1.63.94l.36 2.54c.05.24.26.42.5.42h3.84c.24 0 .45-.18.5-.42l.36-2.54c.59-.24 1.13-.55 1.63-.94l2.39.96c.22.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>\
-            <span data-i18n="nav.tabTech">가이드</span>\
-        </button>\
-        <button type="button" class="catalog-tab" data-tab="business">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>\
-            <span data-i18n="nav.tabExport">수출</span>\
-        </button>\
-        <button type="button" class="catalog-tab" data-tab="contact">\
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.4 21 3 13.6 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>\
-            <span data-i18n="nav.tabContact">상담문의</span>\
-        </button>\
-    </nav>\
-</div>';
+    function txt(item) { return '<span data-i18n="' + item.i18n + '">' + item.label + '</span>'; }
 
-    var TAB_SHEETS = {
-        company: {
-            titleKey: 'nav.company',
-            links: [
-                { href: R + 'company/greeting.html', page: 'greeting.html', i18n: 'nav.greeting', label: '인사말' },
-                { href: R + 'company/history.html', page: 'history.html', i18n: 'nav.history', label: '연혁' }
-            ]
-        },
-        plant: {
-            titleKey: 'nav.plant',
-            links: [
-                { href: R + 'company/certification.html', page: 'certification.html', i18n: 'nav.certification', label: '인증서 및 특허' },
-                { href: R + 'company/facility.html', page: 'facility.html', i18n: 'nav.facility', label: '설비현황' }
-            ]
-        },
-        products: {
-            titleKey: 'nav.products',
-            links: [
-                { href: R + 'products/products-line.html', page: 'products-line.html', i18n: 'nav.productsLine', label: '토양개량제' },
-                { href: R + 'products/organic.html', page: 'organic.html', i18n: 'nav.organic', label: '유기농업자재' },
-                { href: R + 'products/vita.html', page: 'vita.html', i18n: 'nav.vita', label: '미량요소복합비료' }
-            ]
-        },
-        tech: {
-            titleKey: 'nav.tech',
-            links: [
-                { href: R + 'technical/crop-solutions.html', page: 'crop-solutions.html', i18n: 'nav.cropSolutions', label: '작물 솔루션' },
-                { href: R + 'technical/guide.html', page: 'guide.html', i18n: 'nav.guide', label: '사용 가이드' },
-                { href: R + 'technical/prescription-01.html', page: 'prescription-01.html', i18n: 'nav.prescription01', label: '수도작 핵심처방' },
-                { href: R + 'technical/prescription-02.html', page: 'prescription-02.html', i18n: 'nav.prescription02', label: '밭작물 맞춤 처방' },
-                { href: R + 'technical/prescription-03.html', page: 'prescription-03.html', i18n: 'nav.prescription03', label: '과수·시설재배 전용' },
-                { href: R + 'technical/government.html', page: 'government.html', i18n: 'nav.government', label: '정부지원' },
-                { href: 'https://www.youtube.com/@hanilcns', external: true, i18n: 'nav.youtube', label: '흙 이야기 영상' }
-            ]
-        },
-        business: {
-            titleKey: 'nav.export',
-            links: [
-                { href: R + 'export/global-exprot.html', page: 'global-exprot.html', i18n: 'nav.globalExport', label: '글로벌 수출' }
-            ]
-        },
-        contact: {
-            titleKey: 'nav.contact',
-            links: [
-                { href: R + 'contactus/contact-us.html', page: 'contact-us.html', i18n: 'nav.contact', label: '상담문의' },
-                { href: R + 'contactus/qna.html', page: 'qna.html', i18n: 'nav.qna', label: 'Q&A 재배상담' }
-            ]
-        }
-    };
-
-    function t(key, fallback) {
-        if (window.CatalogLang && CatalogLang.dict) {
-            var lang = CatalogLang.get();
-            var pack = CatalogLang.dict[lang] || CatalogLang.dict.ko;
-            if (key && pack[key] != null) return pack[key];
-        }
-        return fallback || '';
+    function stripLink(l) {
+        if (l.calc) return '<a href="#" class="site-strip__calc" data-catalog-modal="' + l.calc + '" data-i18n-title="' + l.aria + '">' + txt(l) + '</a>';
+        if (l.helper) return '<button type="button" class="site-strip__calc" data-open-helper>' + txt(l) + '</button>';
+        return '<a href="' + R + l.href + '"' + (isCurrent(l) ? ' class="is-on" aria-current="page"' : '') + '>' + txt(l) + '</a>';
     }
 
-    var BOTTOM_HTML = '';
+    var CHEVRON = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var LANGS = [['ko', 'KO', ''], ['en', 'EN', ''], ['zh', '中文', ' lang="zh-CN"'], ['vi', 'VI', ' lang="vi"']];
 
-    function ensureSwiperAssets(done) {
-        done = typeof done === 'function' ? done : function () {};
-        if (typeof window.Swiper === 'function') {
-            done();
-            return;
-        }
-        if (!document.querySelector('link[href*="swiper.min.css"], link[href*="swiper-bundle.min.css"]')) {
-            var link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = R + 'assets/css/swiper.min.css';
-            document.head.appendChild(link);
-        }
-        var existing = document.querySelector('script[src*="swiper-bundle"], script[src*="swiper.min.js"]');
-        if (existing) {
-            if (typeof window.Swiper === 'function') {
-                done();
-            } else {
-                existing.addEventListener('load', done);
-                existing.addEventListener('error', done);
-            }
-            return;
-        }
-        var script = document.createElement('script');
-        script.src = R + 'assets/js/swiper-bundle.min.js';
-        script.async = true;
-        script.onload = done;
-        script.onerror = done;
-        document.head.appendChild(script);
-    }
+    var HEADER_HTML =
+        '<header class="site-hd">' +
+        '<div class="site-bar">' +
+        '<a href="' + R + 'index.html" class="site-logo"><img src="' + R + 'assets/img/heaer-logo.svg" alt="한일씨앤에스 첫 화면"></a>' +
+        '<nav class="site-gnb" aria-label="주 메뉴" data-i18n-aria="nav.mainAria">' + NAV.map(function (n) {
+            var on = n === section ? ' is-on' : '';
+            return n.mega
+                ? '<button type="button" class="site-gnb__i' + on + '" data-mega-btn aria-expanded="false" aria-controls="site-mega">' + txt(n) + CHEVRON + '</button>'
+                : '<a class="site-gnb__i' + on + '" href="' + R + n.links[0].href + '">' + txt(n) + '</a>';
+        }).join('') + '</nav>' +
+        '<div class="site-tools">' +
+        '<a class="site-tel" href="tel:0547629691" data-i18n-href="nav.phoneHref" data-i18n-aria="nav.phoneAria" aria-label="전화 걸기 054-762-9691"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>054-762-9691</span></a>' +
+        '<a href="https://www.youtube.com/@hanilcns" target="_blank" rel="noopener" class="yt-channel-btn" aria-label="한일씨앤에스 YouTube 채널 (새 창)" data-i18n-aria="nav.youtubeAria">흙 이야기</a>' +
+        '<div class="lang-wrap" data-lang-wrap><div data-lang-switch data-lang-theme="header" role="group" aria-label="언어 선택" class="site-lang">' + LANGS.map(function (l) {
+            return '<button type="button" data-lang="' + l[0] + '"' + l[2] + ' aria-pressed="' + (l[0] === 'ko') + '">' + l[1] + '</button>';
+        }).join('') + '</div></div>' +
+        '<button type="button" class="site-search-btn" data-search-btn aria-expanded="false" aria-controls="site-search" aria-label="검색" data-i18n-aria="search.open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>' +
+        '</div></div>' +
+        (section ? '<nav class="site-strip" aria-label="세부 메뉴" data-i18n-aria="nav.subAria">' + section.links.map(stripLink).join('') + '</nav>' : '') +
+        '<div class="site-mega" id="site-mega" hidden>' + NAV[0].links.map(function (c) {
+            return '<div><a class="site-mega__cat" href="' + R + c.href + '">' + txt(c) + '<small data-i18n="nav.viewAll">전체 보기</small></a>' +
+                c.items.map(function (i) {
+                    return '<a class="site-mega__item" href="' + R + c.href + '#' + i.modal + '"><img src="' + R + 'assets/img/' + i.img + '" alt="" loading="lazy">' + txt(i) + '</a>';
+                }).join('') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="site-search" id="site-search" hidden></div>' +
+        '</header>';
+
+    var TABBAR_HTML =
+        '<nav class="site-tabbar catalog-mobile-nav" aria-label="하단 메뉴" data-i18n-aria="nav.tabbarAria">' + NAV.map(function (n) {
+            return '<a href="' + R + n.links[0].href + '"' + (n === section ? ' class="is-on" aria-current="true"' : '') + '><span data-i18n="' + n.tab + '">' + n.tabLabel + '</span></a>';
+        }).join('') + '</nav>';
 
     var catalogModalsPromise = null;
 
@@ -344,7 +213,8 @@
     }
 
     function scheduleCatalogModalsPreload() {
-        if (!document.querySelector('[data-catalog-modal]')) return;
+        /* 주소에 제품이 지정돼 있으면(#limestone-fertilizer 등) 상세 창을 바로 준비합니다. */
+        if (location.hash.length > 1) { ensureCatalogModalsAssets(); return; }
         var run = function () { ensureCatalogModalsAssets(); };
         if (typeof window.requestIdleCallback === 'function') {
             window.requestIdleCallback(run, { timeout: 2500 });
@@ -453,89 +323,6 @@
         document.body.appendChild(script);
     }
 
-    /* Catalog page order = GNB submenu order */
-    var PAGE_ORDER = [
-        'company/greeting.html',
-        'company/history.html',
-        'company/certification.html',
-        'company/facility.html',
-        'products/products-line.html',
-        'products/organic.html',
-        'products/vita.html',
-        'technical/crop-solutions.html',
-        'technical/guide.html',
-        'technical/prescription-01.html',
-        'technical/prescription-02.html',
-        'technical/prescription-03.html',
-        'technical/government.html',
-        'export/global-exprot.html',
-        'contactus/contact-us.html',
-        'contactus/qna.html'
-    ];
-
-    function withHtml(p) {
-        var last = p.split('/').pop();
-        return (last && last.indexOf('.') === -1) ? p + '.html' : p;
-    }
-
-    function currentPageKey() {
-        var p = withHtml(decodeURIComponent((window.location.pathname || '').replace(/\\/g, '/')).toLowerCase());
-        var i;
-        for (i = 0; i < PAGE_ORDER.length; i++) {
-            if (p.indexOf('/' + PAGE_ORDER[i].toLowerCase()) !== -1 || p.endsWith(PAGE_ORDER[i].toLowerCase())) {
-                return PAGE_ORDER[i];
-            }
-        }
-        var file = (p.split('/').pop() || '').toLowerCase();
-        for (i = 0; i < PAGE_ORDER.length; i++) {
-            if (PAGE_ORDER[i].split('/').pop().toLowerCase() === file) return PAGE_ORDER[i];
-        }
-        return '';
-    }
-
-    function goToPage(rel) {
-        window.location.href = R + rel;
-    }
-
-    function bindPageArrows() {
-        var arrows = document.querySelectorAll('.catalog-nav-arrow');
-        if (!arrows.length) return;
-
-        var key = currentPageKey();
-        var idx = PAGE_ORDER.indexOf(key);
-
-        Array.prototype.forEach.call(arrows, function (btn) {
-            if (btn.dataset.navBound === '1') return;
-            btn.dataset.navBound = '1';
-
-            var dir = btn.getAttribute('data-nav') === 'prev' ? -1 : 1;
-            var atEdge = idx < 0 ? dir < 0 : (idx + dir < 0 || idx + dir >= PAGE_ORDER.length);
-
-            if (atEdge && idx >= 0) {
-                btn.classList.add('is-disabled');
-                btn.setAttribute('aria-disabled', 'true');
-            }
-
-            function handleNav(e) {
-                if (e) e.preventDefault();
-                if (btn.classList.contains('is-disabled')) return;
-                if (idx < 0) {
-                    if (dir > 0) goToPage(PAGE_ORDER[0], 1);
-                    return;
-                }
-                var next = idx + dir;
-                if (next < 0 || next >= PAGE_ORDER.length) return;
-                goToPage(PAGE_ORDER[next], dir);
-            }
-
-            btn.addEventListener('click', handleNav);
-            btn.addEventListener('keydown', function (e) {
-                if (e.key === 'Enter' || e.key === ' ') handleNav(e);
-            });
-        });
-    }
-
-
     /* 휴대폰: 언어 버튼을 현재 언어 하나로 접고, 누르면 펼칩니다 (상단 아이콘이 잘리지 않도록) */
     function bindMobileLangMenu() {
         var wrap = document.querySelector('[data-lang-wrap]');
@@ -575,9 +362,19 @@
         setOpen(false);
     }
 
+    function loadOnce(file, done) {
+        var found = document.querySelector('script[src*="' + file + '"]');
+        if (found) { if (done) done(); return; }
+        var js = document.createElement('script');
+        js.src = R + 'assets/js/' + file;
+        js.async = true;
+        if (done) js.onload = done;
+        document.head.appendChild(js);
+    }
+
     var s = getCurrentScript();
     if (!s) return;
-    s.insertAdjacentHTML('beforebegin', ARROW_HTML + HEADER_HTML + BOTTOM_HTML);
+    s.insertAdjacentHTML('beforebegin', HEADER_HTML);
     if (!document.getElementById('catalog-frame')) {
         document.body.insertAdjacentHTML(
             'afterbegin',
@@ -585,6 +382,8 @@
         );
     }
     bindMobileLangMenu();
+    document.body.insertAdjacentHTML('beforeend', TABBAR_HTML);
+    loadOnce('site-common.js');
     if (!document.querySelector('script[src*="catalog-helper.js"]')) {
         var helperJs = document.createElement('script');
         helperJs.src = R + 'assets/js/catalog-helper.js';
@@ -602,33 +401,7 @@
         ensureCatalogGsapAssets();
         ensureCatalogAnimAssets();
     }
-    bindPageArrows();
 
-    (function prefetchAdjacentCatalogPages() {
-        /* file:// and embedded preview iframes: Chrome blocks prefetch ("Unsafe attempt to load URL") */
-        if (location.protocol === 'file:' || window.self !== window.top) return;
-        var key = currentPageKey();
-        var idx = PAGE_ORDER.indexOf(key);
-        if (idx < 0) return;
-        function addPrefetch(i) {
-            if (i < 0 || i >= PAGE_ORDER.length) return;
-            var href = R + PAGE_ORDER[i];
-            if (document.querySelector('link[rel="prefetch"][href="' + href + '"]')) return;
-            var link = document.createElement('link');
-            link.rel = 'prefetch';
-            link.href = href;
-            document.head.appendChild(link);
-        }
-        var run = function () {
-            addPrefetch(idx - 1);
-            addPrefetch(idx + 1);
-        };
-        if (typeof window.requestIdleCallback === 'function') {
-            window.requestIdleCallback(run, { timeout: 4000 });
-        } else {
-            setTimeout(run, 1500);
-        }
-    })();
     ensureCatalogLangAssets();
     /* Prefetch Pretendard (skip on file:// — Chrome CORS blocks crossOrigin font loads) */
     if (location.protocol !== 'file:' && !document.querySelector('link[data-catalog-font-preload]')) {
@@ -663,244 +436,75 @@
         }
     })();
 
-    /* Keep floating chrome fixed to the viewport */
-    (function relocateMobileChrome() {
-        var mobileNav = document.getElementById('catalog-mobile-nav');
-        if (mobileNav && mobileNav.parentNode !== document.body) {
-            document.body.appendChild(mobileNav);
-        }
-        var calcNav = document.getElementById('catalog-calc-nav');
-        if (calcNav && calcNav.parentNode !== document.body) {
-            document.body.appendChild(calcNav);
-        }
-    })();
+    /* ── 상단 메뉴 동작 ── */
+    var hd = document.querySelector('.site-hd');
+    var megaBtn = hd.querySelector('[data-mega-btn]');
+    var mega = document.getElementById('site-mega');
+    var searchBtn = hd.querySelector('[data-search-btn]');
+    var searchBox = document.getElementById('site-search');
+    var megaPinned = false;
 
-    /* ── Hide header until Tailwind runtime has styled it (prevents FOUC) ── */
-    var headerEl = document.querySelector('header');
-    if (headerEl) {
-        headerEl.style.visibility = 'hidden';
-        var startTime = Date.now();
-        (function waitForStyles() {
-            var bg = getComputedStyle(headerEl).backgroundColor;
-            if (bg === 'rgb(255, 255, 255)' || Date.now() - startTime > 1000) {
-                headerEl.style.visibility = '';
-            } else {
-                requestAnimationFrame(waitForStyles);
-            }
-        })();
+    function setMega(open, pinned) {
+        megaPinned = open && !!pinned;
+        mega.hidden = !open;
+        megaBtn.setAttribute('aria-expanded', String(open));
+        if (open) setSearch(false);
     }
-
-    /* ── Active desktop menu detection ─────────────────────────────────── */
-    var path = decodeURIComponent(window.location.pathname || '').replace(/\\/g, '/').toLowerCase();
-    var currentPage = (path.split('/').pop() || '');
-    if (currentPage && currentPage.indexOf('.') === -1) currentPage += '.html';
-    var inPlant = currentPage === 'certification.html' || currentPage === 'facility.html';
-    var inCompany = /\/company\//.test(path) && !inPlant;
-    var inProducts = /\/products\//.test(path);
-    var inTechnical = /\/technical\//.test(path);
-    var inExport = /\/export\//.test(path);
-    var inContactUs = /\/contactus\//.test(path);
-    var groups = document.querySelectorAll('.menu-wrap .group');
-    groups.forEach(function (group) {
-        var submenuLinks = group.querySelectorAll('.catalog-top-subnav a[data-page]');
-        var matched = false;
-        submenuLinks.forEach(function (link) {
-            if (link.getAttribute('data-page').toLowerCase() === currentPage) {
-                matched = true;
-                link.classList.add('is-current');
-            }
-        });
-        if (inCompany && group.getAttribute('data-menu') === 'company') matched = true;
-        if (inPlant && group.getAttribute('data-menu') === 'plant') matched = true;
-        if (inProducts && group.getAttribute('data-menu') === 'products') matched = true;
-        if (inTechnical && group.getAttribute('data-menu') === 'tech') matched = true;
-        if (inExport && group.getAttribute('data-menu') === 'export') matched = true;
-        if (inContactUs && group.getAttribute('data-menu') === 'contact') matched = true;
-        if (matched) {
-            group.classList.add('is-active');
-            var sub = group.querySelector('.catalog-top-subnav');
-            if (sub) {
-                sub.classList.remove('opacity-0', 'invisible');
-                sub.classList.add('opacity-100', 'visible');
-            }
-        }
+    function setSearch(open) {
+        searchBox.hidden = !open;
+        searchBtn.setAttribute('aria-expanded', String(open));
+        if (!open) return;
+        setMega(false);
+        loadOnce('site-search.js', function () { if (window.SiteSearch) SiteSearch.mount(searchBox, R, openHelper); });
+    }
+    function openHelper() {
+        setSearch(false);
+        if (window.CatalogHelper) CatalogHelper.open();
+    }
+    /* 마우스로 열린 상태에서 눌러도 닫히지 않고, 눌러서 연 것은 다시 누르면 닫힙니다. */
+    megaBtn.addEventListener('click', function () { setMega(!megaPinned, true); });
+    megaBtn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && mega.hidden) setMega(true); });
+    hd.querySelectorAll('a.site-gnb__i').forEach(function (a) {
+        a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !megaPinned) setMega(false); });
+    });
+    hd.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !megaPinned) setMega(false); });
+    searchBtn.addEventListener('click', function () { setSearch(searchBox.hidden); });
+    document.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('[data-open-helper]')) { openHelper(); return; }
+        if (!hd.contains(e.target)) { setMega(false); setSearch(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        if (!mega.hidden) { setMega(false); megaBtn.focus(); }
+        if (!searchBox.hidden) { setSearch(false); searchBtn.focus(); }
+    });
+    /* 지금 페이지에 있는 제품이면 다시 불러오지 않고 상세 창을 바로 엽니다. */
+    hd.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+        if (!a || a.hasAttribute('data-catalog-modal')) return;
+        var parts = a.getAttribute('href').split('#');
+        if (!parts[1] || parts[0].split('/').pop() !== currentPage) return;
+        if (!document.querySelector('[data-catalog-modal="' + parts[1] + '"]')) return;
+        e.preventDefault();
+        setMega(false); setSearch(false);
+        ensureCatalogModalsAssets(function () { if (window.CatalogModal) CatalogModal.open(parts[1]); });
     });
 
-    /* Top submenu uses plain flex (no Swiper) — avoids touch-capture freezes */
+    /* 휴대폰에서 지금 메뉴가 가려져 있으면 보이는 곳까지 옮깁니다. */
+    var strip = hd.querySelector('.site-strip');
+    function revealCurrent() {
+        var on = strip && strip.querySelector('.is-on');
+        if (on) strip.scrollLeft = Math.max(0, on.offsetLeft - 16);
+    }
+    revealCurrent();
+
     document.addEventListener('dragstart', function (e) {
-        var t = e.target;
-        if (!t) return;
-        if (t.closest && t.closest('a, img')) {
-            e.preventDefault();
-        }
+        if (e.target && e.target.closest && e.target.closest('a, img')) e.preventDefault();
     }, false);
 
-    /* ── Mobile Instagram-style bottom nav + Swiper subnav ─────────────── */
-    var activeTab = inPlant ? 'plant'
-        : inCompany ? 'company'
-        : inProducts ? 'products'
-        : inTechnical ? 'tech'
-        : inExport ? 'business'
-        : inContactUs ? 'contact'
-        : 'company';
-
-    var tabbar = document.getElementById('catalog-tabbar');
-    var subnav = document.getElementById('catalog-subnav');
-    var subnavTrack = document.getElementById('catalog-subnav-track');
-    var subnavSwiper = null;
-    var pendingSubnavTab = null;
-
-    function destroySubnavSwiper() {
-        if (subnavSwiper && typeof subnavSwiper.destroy === 'function') {
-            try { subnavSwiper.destroy(true, true); } catch (e) {}
-        }
-        subnavSwiper = null;
-    }
-
-    function ensureSubnavSlideFullyVisible(index) {
-        if (!subnav || !subnavSwiper || !subnavSwiper.slides || !subnavSwiper.slides[index]) return;
-        var slide = subnavSwiper.slides[index];
-        var pad = 16;
-        var left = slide.offsetLeft;
-        var right = left + slide.offsetWidth;
-        var viewLeft = subnav.scrollLeft;
-        var viewRight = viewLeft + subnav.clientWidth;
-        if (right > viewRight - pad) {
-            subnav.scrollLeft = Math.max(0, right - subnav.clientWidth + pad);
-        } else if (left < viewLeft + pad) {
-            subnav.scrollLeft = Math.max(0, left - pad);
-        }
-    }
-
-    function initSubnavSwiper(activeIndex) {
-        if (!subnav || typeof window.Swiper !== 'function') return;
-        destroySubnavSwiper();
-        var startIndex = activeIndex > 0 ? activeIndex : 0;
-        subnavSwiper = new window.Swiper(subnav, {
-            slidesPerView: 'auto',
-            spaceBetween: 6,
-            cssMode: true,
-            freeMode: true,
-            watchOverflow: true,
-            preventClicks: true,
-            preventClicksPropagation: true,
-            slideToClickedSlide: false,
-            grabCursor: false,
-            resistanceRatio: 0,
-            touchStartPreventDefault: false,
-            slidesOffsetBefore: 0,
-            slidesOffsetAfter: 20,
-            initialSlide: startIndex
-        });
-        if (subnavSwiper) {
-            try { subnavSwiper.slideTo(startIndex, 0); } catch (e) {}
-            requestAnimationFrame(function () {
-                ensureSubnavSlideFullyVisible(startIndex);
-                requestAnimationFrame(function () {
-                    ensureSubnavSlideFullyVisible(startIndex);
-                });
-            });
-        }
-    }
-
-    function renderSubnav(tabId) {
-        var data = TAB_SHEETS[tabId];
-        if (!data || !subnav || !subnavTrack) return;
-
-        pendingSubnavTab = tabId;
-        destroySubnavSwiper();
-
-        var activeIndex = -1;
-        subnavTrack.innerHTML = data.links.map(function (item, index) {
-            var isCurrent = item.page && item.page.toLowerCase() === currentPage;
-            if (isCurrent) activeIndex = index;
-            var current = isCurrent ? ' is-current' : '';
-            return '<div class="swiper-slide catalog-subnav__slide">' +
-                '<a href="' + item.href + '" class="catalog-subnav__link' + current + '"' +
-                (item.external ? ' target="_blank" rel="noopener"' : '') +
-                (item.page ? ' data-page="' + item.page + '"' : '') + '>' +
-                t(item.i18n, item.label) + '</a>' +
-                '</div>';
-        }).join('');
-
-        /* Other section tabs (no page match): keep first pill active for browse */
-        if (activeIndex < 0 && data.links.length) {
-            activeIndex = 0;
-            var firstLink = subnavTrack.querySelector('.catalog-subnav__link');
-            if (firstLink) firstLink.classList.add('is-current');
-        }
-
-        subnav.hidden = false;
-
-        if (tabbar) {
-            tabbar.querySelectorAll('.catalog-tab[data-tab]').forEach(function (btn) {
-                var on = btn.getAttribute('data-tab') === tabId;
-                btn.classList.toggle('is-active', on);
-                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-        }
-
-        /* Swiper is only needed for the mobile bottom subnav (≤1023px) */
-        if (!window.matchMedia('(max-width: 1023px)').matches) {
-            return;
-        }
-
-        ensureSwiperAssets(function () {
-            if (pendingSubnavTab !== tabId) return;
-            initSubnavSwiper(activeIndex);
-        });
-    }
-
-    if (tabbar) {
-        tabbar.querySelectorAll('.catalog-tab[data-tab]').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var tabId = btn.getAttribute('data-tab');
-                var data = TAB_SHEETS[tabId];
-                if (!data || !data.links || !data.links.length) return;
-
-                var first = data.links[0];
-                var firstPage = (first.page || '').toLowerCase();
-                if (firstPage && firstPage === currentPage) {
-                    renderSubnav(tabId);
-                    return;
-                }
-                if (first.href) {
-                    window.location.href = first.href;
-                }
-            });
-        });
-    }
-
-    renderSubnav(activeTab);
-
     ensureCatalogLangAssets(function () {
-        if (window.CatalogLang && typeof window.CatalogLang.apply === 'function') {
-            window.CatalogLang.apply();
-        }
-        if (window.CatalogLang && window.CatalogLang.get() !== 'ko' && pendingSubnavTab) {
-            renderSubnav(pendingSubnavTab);
-        }
+        if (window.CatalogLang && typeof window.CatalogLang.apply === 'function') window.CatalogLang.apply();
+        revealCurrent();
     });
-
-    document.addEventListener('catalog:langchange', function () {
-        if (pendingSubnavTab) renderSubnav(pendingSubnavTab);
-        if (window.CatalogLang && typeof window.CatalogLang.apply === 'function') {
-            window.CatalogLang.apply();
-        }
-    });
-
-    /* If viewport crosses into mobile, ensure Swiper is initialized for current subnav */
-    if (window.matchMedia) {
-        var mobileMq = window.matchMedia('(max-width: 1023px)');
-        var onMobileChange = function (e) {
-            if (e.matches && pendingSubnavTab) {
-                renderSubnav(pendingSubnavTab);
-            }
-        };
-        if (typeof mobileMq.addEventListener === 'function') {
-            mobileMq.addEventListener('change', onMobileChange);
-        } else if (typeof mobileMq.addListener === 'function') {
-            mobileMq.addListener(onMobileChange);
-        }
-    }
+    document.addEventListener('catalog:langchange', revealCurrent);
 })();

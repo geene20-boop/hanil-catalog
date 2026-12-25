@@ -12,9 +12,17 @@
  *   POST /api/admin/qna/:id/answer | hide | show | clear-phone | delete
  *   GET  /api/admin/photo/:id
  *
- * 담당자 비밀번호는 Cloudflare 화면에서 Secret "ADMIN_PASSWORD"로 등록합니다.
- * 등록 전에는 담당자 로그인이 막혀 있습니다(공개 기능은 동작).
+ *   GET  /api/admin/stats?days=7|30|90   방문 통계 (worker/stats.js)
+ *
+ * 방문 기록
+ *   POST /api/stat
+ *
+ * 관리자 아이디와 비밀번호는 Cloudflare 화면에서 Secret "ADMIN_ID", "ADMIN_PASSWORD"로 등록합니다.
+ * - ADMIN_PASSWORD 등록 전에는 로그인이 막혀 있습니다(공개 기능은 동작).
+ * - ADMIN_ID 등록 전에는 비밀번호만으로 로그인합니다.
  */
+
+import { STATS_TABLES, track, report } from './stats.js';
 
 const CROPS = ['벼', '고추', '사과', '배', '복숭아', '포도', '시설채소', '기타'];
 const REGIONS = ['경북', '경남', '전남', '전북', '충남', '충북', '강원', '경기', '제주', '서울·인천', '부산·대구·울산', '광주·대전·세종', '기타'];
@@ -72,16 +80,19 @@ async function route(request, env, url, ctx) {
   let mm = p.match(/^\/api\/qna\/photo\/(\d+)$/);
   if (mm && m === 'GET') return publicPhoto(env, Number(mm[1]));
 
+  if (p === '/api/stat' && m === 'POST') return track(request, env, url, sha256);
+
   if (p === '/api/admin/login' && m === 'POST') return adminLogin(request, env);
   if (p === '/api/admin/logout' && m === 'POST') return adminLogout(request);
   if (p.startsWith('/api/admin/')) {
     const session = await readSession(request, env);
     if (p === '/api/admin/me' && m === 'GET') {
-      return json({ loggedIn: !!session, configured: !!env.ADMIN_PASSWORD });
+      return json({ loggedIn: !!session, configured: !!env.ADMIN_PASSWORD, needId: !!env.ADMIN_ID });
     }
     if (!session) throw new HttpError(401, '담당자 로그인이 필요합니다.');
     if (m === 'POST') requireSameOrigin(request, url);
 
+    if (p === '/api/admin/stats' && m === 'GET') return json(await report(env, url));
     if (p === '/api/admin/qna' && m === 'GET') return listAdmin(env);
     mm = p.match(/^\/api\/admin\/photo\/(\d+)$/);
     if (mm && m === 'GET') return adminPhoto(env, Number(mm[1]));
@@ -140,7 +151,8 @@ async function ensureSchema(db) {
       alive INTEGER NOT NULL DEFAULT 1,
       checked_at INTEGER NOT NULL DEFAULT 0
     )`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)`)
+    db.prepare(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)`),
+    ...STATS_TABLES.map(sql => db.prepare(sql))
   ]);
   schemaReady = true;
 }
@@ -275,20 +287,27 @@ async function adminLogin(request, env) {
   const since = Date.now() - 15 * 60_000;
   await env.DB.prepare('DELETE FROM login_attempts WHERE at < ?').bind(Date.now() - 24 * 3600_000).run();
   const fails = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE ip_hash = ? AND at > ?').bind(ipHash, since).first();
-  if (fails && fails.n >= 5) throw new HttpError(429, '비밀번호를 여러 번 틀렸습니다. 15분 뒤에 다시 시도해 주세요.');
+  if (fails && fails.n >= 5) throw new HttpError(429, '로그인을 여러 번 틀렸습니다. 15분 뒤에 다시 시도해 주세요.');
 
   let body = {};
   try { body = await request.json(); } catch (e) { /* empty */ }
-  const ok = await safeEqual(String(body.password || ''), env.ADMIN_PASSWORD);
+  const okPw = await safeEqual(String(body.password || ''), env.ADMIN_PASSWORD);
+  const okId = !env.ADMIN_ID || await safeEqual(String(body.id || '').trim(), String(env.ADMIN_ID).trim());
+  const ok = okPw && okId;
   if (!ok) {
     await env.DB.prepare('INSERT INTO login_attempts (ip_hash, at) VALUES (?, ?)').bind(ipHash, Date.now()).run();
-    throw new HttpError(401, '비밀번호가 맞지 않습니다.');
+    throw new HttpError(401, env.ADMIN_ID ? '아이디 또는 비밀번호가 맞지 않습니다.' : '비밀번호가 맞지 않습니다.');
   }
   const exp = Date.now() + SESSION_HOURS * 3600_000;
-  const token = `${exp}.${await hmac(env.ADMIN_PASSWORD, `session|${exp}`)}`;
+  const token = `${exp}.${await hmac(env.ADMIN_PASSWORD, sessionText(env, exp))}`;
   return json({ ok: true }, 200, {
     'Set-Cookie': `${COOKIE}=${token}; Path=/api/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=${SESSION_HOURS * 3600}`
   });
+}
+
+/* 아이디를 바꾸면 이전 로그인도 풀리도록 서명에 아이디를 함께 넣습니다. */
+function sessionText(env, exp) {
+  return env.ADMIN_ID ? `session|${exp}|${env.ADMIN_ID}` : `session|${exp}`;
 }
 
 function adminLogout() {
@@ -302,7 +321,7 @@ async function readSession(request, env) {
   if (!m) return null;
   const exp = Number(m[1]);
   if (!exp || exp < Date.now()) return null;
-  const expect = await hmac(env.ADMIN_PASSWORD, `session|${exp}`);
+  const expect = await hmac(env.ADMIN_PASSWORD, sessionText(env, exp));
   return (await safeEqual(m[2], expect)) ? { exp } : null;
 }
 
