@@ -962,9 +962,9 @@
         organicMagSulfur: {
             ko: {
                 제품명: '생생황 마그유황칼슘',
-                공시번호: '공시번호 제 공시-3-379호',
+                공시번호: '공시번호 제 공시-3-3-729호',
                 카테고리: 'ORGANIC INPUT 03',
-                서브타이틀: '자연의 힘을 담은 프리미엄 유기농업자재로, 칼슘·마그네슘·유황과 벤토나이트를 더해 산성화 걱정 없이 토양을 개량하고 작물 생육을 돕습니다. 국립농산물품질관리원 심사 유기농업자재 공시(제 공시-3-379호) 제품입니다.',
+                서브타이틀: '자연의 힘을 담은 프리미엄 유기농업자재로, 칼슘·마그네슘·유황과 벤토나이트를 더해 산성화 걱정 없이 토양을 개량하고 작물 생육을 돕습니다. 국립농산물품질관리원 심사 유기농업자재 공시(제 공시-3-3-729호) 제품입니다.',
                 규격: [
                     { label: '알칼리분', value: '45.3%' },
                     { label: '황전량(S)', value: '16%' },
@@ -1030,7 +1030,7 @@
                     '직사광선과 습기를 피하고, 서늘하고 건조한 곳에 보관하십시오. 사용하지 않을 때는 용기를 밀폐하십시오.'
                 ],
                 유기농업자재표시사항: [
-                    '공시번호 제 공시-3-379호 · 명칭·상표: 석회고토+점토광물+황(생생황 마그유황칼슘)',
+                    '공시번호 제 공시-3-3-729호 · 명칭·상표: 석회고토+점토광물+황(생생황 마그유황칼슘)',
                     '자재 구분: 토양개량 및 작물생물 · 실중량 20kg',
                     '주성분: 황전량 16%, 알칼리분 45.3%, CaO 22%, 가용성고토 9.8%',
                     '원료: 백운석 76%, 당밀 4%, 벤토나이트 2%, 황 18%',
@@ -1042,9 +1042,9 @@
             },
             en: {
                 제품명: 'Saengsaenghwang Mag-Sulfur-Calcium',
-                공시번호: 'Listing No. 3-379',
+                공시번호: 'Listing No. 3-3-729',
                 카테고리: 'ORGANIC INPUT 03',
-                서브타이틀: 'A premium listed organic input that combines calcium, magnesium, sulfur and bentonite to improve soil and support crop growth with less acidification concern. Listed after review by the National Agricultural Products Quality Management Service (Listing No. 3-379).',
+                서브타이틀: 'A premium listed organic input that combines calcium, magnesium, sulfur and bentonite to improve soil and support crop growth with less acidification concern. Listed after review by the National Agricultural Products Quality Management Service (Listing No. 3-3-729).',
                 규격: [
                     { label: 'Alkali fraction', value: '45.3%' },
                     { label: 'Total sulfur (S)', value: '16%' },
@@ -1110,7 +1110,7 @@
                     'Store in a cool, dry place away from direct sunlight and moisture. Keep the container tightly closed when not in use.'
                 ],
                 유기농업자재표시사항: [
-                    'Listing No. 3-379 · Registered name: lime magnesia + clay mineral + sulfur (Saengsaenghwang Mag-Sulfur-Calcium)',
+                    'Listing No. 3-3-729 · Registered name: lime magnesia + clay mineral + sulfur (Saengsaenghwang Mag-Sulfur-Calcium)',
                     'Class: soil improvement and crop growth · Net weight 20 kg',
                     'Main components: total sulfur 16%, alkali fraction 45.3%, CaO 22%, soluble magnesia 9.8%',
                     'Raw materials: dolomite 76%, molasses 4%, bentonite 2%, sulfur 18%',
@@ -1844,9 +1844,9 @@
         },
         "organicMagSulfur": {
             "제품명": "Saengsaenghwang 镁硫钙",
-            "공시번호": "公示号 第3-379号",
+            "공시번호": "公示号 第3-3-729号",
             "카테고리": "ORGANIC INPUT 03",
-            "서브타이틀": "融合钙、镁、硫和膨润土的优质有机投入品，在改良土壤、帮助作物生长的同时减少土壤酸化的顾虑。经韩国国立农产品质量管理院审查公示（公示号第3-379号）。",
+            "서브타이틀": "融合钙、镁、硫和膨润土的优质有机投入品，在改良土壤、帮助作物生长的同时减少土壤酸化的顾虑。经韩国国立农产品质量管理院审查公示（公示号第3-3-729号）。",
             "규격": [
                 {
                     "label": "碱分",
@@ -1966,7 +1966,7 @@
                 "请存放于阴凉干燥处，避免阳光直射和受潮。不使用时请盖紧容器。"
             ],
             "유기농업자재표시사항": [
-                "公示号 第3-379号 · 名称·商标：石灰苦土+黏土矿物+硫（Saengsaenghwang 镁硫钙）",
+                "公示号 第3-3-729号 · 名称·商标：石灰苦土+黏土矿物+硫（Saengsaenghwang 镁硫钙）",
                 "类别：土壤改良及作物生长用 · 净重20kg",
                 "主要成分：全硫16%，碱分45.3%，CaO 22%，可溶性氧化镁9.8%",
                 "原料：白云石76%，糖蜜4%，膨润土2%，硫18%",
@@ -2698,9 +2698,9 @@
         },
         "organicMagSulfur": {
             "제품명": "Saengsaenghwang Magie-Lưu huỳnh-Canxi",
-            "공시번호": "Số công bố 3-379",
+            "공시번호": "Số công bố 3-3-729",
             "카테고리": "ORGANIC INPUT 03",
-            "서브타이틀": "Vật tư hữu cơ cao cấp kết hợp canxi, magie, lưu huỳnh và bentonite, giúp cải tạo đất và hỗ trợ cây sinh trưởng, đồng thời giảm lo ngại chua hóa đất. Đã được Cơ quan Quản lý Chất lượng Nông sản Quốc gia Hàn Quốc thẩm định và công bố (số công bố 3-379).",
+            "서브타이틀": "Vật tư hữu cơ cao cấp kết hợp canxi, magie, lưu huỳnh và bentonite, giúp cải tạo đất và hỗ trợ cây sinh trưởng, đồng thời giảm lo ngại chua hóa đất. Đã được Cơ quan Quản lý Chất lượng Nông sản Quốc gia Hàn Quốc thẩm định và công bố (số công bố 3-3-729).",
             "규격": [
                 {
                     "label": "Độ kiềm",
@@ -2820,7 +2820,7 @@
                 "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và ẩm ướt. Đậy kín khi không sử dụng."
             ],
             "유기농업자재표시사항": [
-                "Số công bố 3-379 · Tên · nhãn hiệu: Vôi magie + khoáng sét + lưu huỳnh (Saengsaenghwang Magie-Lưu huỳnh-Canxi)",
+                "Số công bố 3-3-729 · Tên · nhãn hiệu: Vôi magie + khoáng sét + lưu huỳnh (Saengsaenghwang Magie-Lưu huỳnh-Canxi)",
                 "Phân loại: dùng cải tạo đất và hỗ trợ sinh trưởng cây trồng · Khối lượng tịnh 20 kg",
                 "Thành phần chính: lưu huỳnh tổng số 16%, độ kiềm 45,3%, CaO 22%, MgO hòa tan 9,8%",
                 "Nguyên liệu: dolomite 76%, rỉ đường 4%, bentonite 2%, lưu huỳnh 18%",
