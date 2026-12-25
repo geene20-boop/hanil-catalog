@@ -964,14 +964,13 @@
                 제품명: '생생황 마그유황칼슘',
                 공시번호: '공시번호 제 공시-3-3-729호',
                 카테고리: 'ORGANIC INPUT 03',
-                서브타이틀: '자연의 힘을 담은 프리미엄 유기농업자재로, 칼슘·마그네슘·유황과 벤토나이트를 더해 산성화 걱정 없이 토양을 개량하고 작물 생육을 돕습니다. 국립농산물품질관리원 심사 유기농업자재 공시(제 공시-3-3-729호) 제품입니다.',
+                서브타이틀: '백운석, 황, 벤토나이트, 당밀을 원료로 만든 토양개량 및 작물생육용 유기농업자재입니다. 국립순천대학교 산학협력단이 발급한 유기농업자재 공시(제 공시-3-3-729호) 제품이며, 효과와 성분함량을 보증하는 것이 아니라 유기농산물 생산에 사용할 수 있는지만 검토한 자재입니다.',
                 규격: [
                     { label: '알칼리분', value: '45.3%' },
                     { label: '황전량(S)', value: '16%' },
-                    { label: 'CaO', value: '22%' },
                     { label: '가용성고토(MgO)', value: '9.8%' }
                 ],
-                규격_보충설명: '주원료: 초고순도 유황(99.5% 이상), 석회질 마그네슘 암석, 벤토나이트 · 원료: 백운석 76%, 당밀 4%, 벤토나이트 2%, 황 18% · 실중량 20kg · 유통기간 3년',
+                규격_보충설명: '원료: 백운석 76%, 당밀 4%, 벤토나이트 2%, 황 18% · 실중량 20kg · 유통기간 3년',
                 주요사용처: [
                     { label: '유기농업자재', detail: '공시 제품 · 근채·곡류·잎채·열매채·과수·화훼', icon: 'eco' },
                     { label: '잎채소류', detail: '10a(300평)당 2포(40kg) 예시', icon: 'spa' },
@@ -979,14 +978,6 @@
                     { label: '열매채소·콩류', detail: '10a당 2포(40kg) 예시', icon: 'local_florist' },
                     { label: '과수류', detail: '수관 주변 골고루 시비', icon: 'park' },
                     { label: '화훼·하우스', detail: '복합비료·퇴비보다 2주 전 단독 시비', icon: 'nutrition' }
-                ],
-                효능: [
-                    { headline: '유기농업자재 공시', desc: '유기농업자재 공시 제품으로, 친환경 재배에 안심하고 사용할 수 있습니다.' },
-                    { headline: '토양 구조·흡수율', desc: '벤토나이트와 백운석이 토양을 살리고, 복합비료·콜로이드 유황의 양분 흡수를 돕습니다.' },
-                    { headline: '균형 잡힌 Ca·Mg·S', desc: '튼튼한 뿌리와 줄기, 풍성한 착과와 저장성 향상에 도움을 줍니다.' },
-                    { headline: '맛·향·식감', desc: '과일 당도, 채소 아삭함, 곡물 식감 등 미질 향상을 노릴 때 유용합니다.' },
-                    { headline: '산성화 완화', desc: '토양 pH를 적정 수준으로 유지해 양분 이용률을 높이는 데 기여합니다.' },
-                    { headline: '생육 기반', desc: '뿌리 활력과 토양 미생물 활성을 도와 건강한 생육에 도움을 줍니다.' }
                 ],
                 사용시기: [
                     '시비 적기는 가을부터 이른 봄까지이며, 시기를 놓쳤다면 연중 언제든 사용할 수 있습니다.',
@@ -1006,12 +997,6 @@
                     '작물별 예: 잎채소 2포·40kg / 뿌리채소·곡류 3포·60kg / 열매채소·과수 2포·40kg — 정식·파종 7~10일 전 깊이갈이·토양 혼화.',
                     '토양·작물·기후에 따라 조절하며, 검정 결과를 우선 반영하십시오.'
                 ],
-                추천_목록: [
-                    '유기농·친환경 인증 농가에서 Ca·Mg·S 균형 시비가 필요한 경우',
-                    '산성화 우려가 있는 밭·과원·하우스 재배지 토양 개량',
-                    '과채·과수의 미질(당도·식감·저장성) 향상을 목표로 하는 재배',
-                    '복합비료와 시비 간격을 두고 밑거름으로 단독 시용하려는 경우'
-                ],
                 FAQ_목록: [
                     {
                         q: '시비일정 및 복합비료 혼용하여 시비 가능한가요?',
@@ -1019,7 +1004,7 @@
                     },
                     {
                         q: '엽면시비나 관주로 시비해도 되나요?',
-                        a: '토양 혼화·밑거름 시비를 권장합니다. 입자형 제품 특성상 엽면·관주는 효과가 낮고 기공 막힘 우려가 있어 비추천합니다.'
+                        a: '토양 혼화·밑거름 시비를 권장합니다. 입자형 제품이라 막힐 우려가 있어 엽면시비와 관주는 권하지 않습니다.'
                     }
                 ],
                 주의사항_목록: [
@@ -1030,13 +1015,14 @@
                     '직사광선과 습기를 피하고, 서늘하고 건조한 곳에 보관하십시오. 사용하지 않을 때는 용기를 밀폐하십시오.'
                 ],
                 유기농업자재표시사항: [
+                    '공시 유효기간: 2025.02.20. ~ 2028.02.19.',
                     '공시번호 제 공시-3-3-729호 · 명칭·상표: 석회고토+점토광물+황(생생황 마그유황칼슘)',
-                    '자재 구분: 토양개량 및 작물생물 · 실중량 20kg',
-                    '주성분: 황전량 16%, 알칼리분 45.3%, CaO 22%, 가용성고토 9.8%',
+                    '자재 구분: 토양개량 및 작물생육용 · 실중량 20kg',
+                    '주성분: 황전량 16%, 알칼리분 45.3%, 가용성고토 9.8%',
                     '원료: 백운석 76%, 당밀 4%, 벤토나이트 2%, 황 18%',
                     '제조연월일: 포장 전면 별도 표시 · 유통기간 3년',
                     '사용: 60kg/10a, 정식 전 토양혼화 · 제조·업체: 경북 경주시 안강읍 두류길 76 (주)한일씨앤에스 · 054-762-9691~2',
-                    '효과·성분함량을 보증하지 않으며, 유기농산물 생산 사용 가능 여부만 검토된 자재입니다.',
+                    '이 자재는 효과와 성분함량 등을 보증하지 아니하고 유기농산물 생산을 위해 사용가능 여부만 검토한 자재입니다.',
                     '시험작물: 고추, 배추, 상추, 오이, 토마토'
                 ]
             },
@@ -1044,14 +1030,13 @@
                 제품명: 'Saengsaenghwang Mag-Sulfur-Calcium',
                 공시번호: 'Listing No. 3-3-729',
                 카테고리: 'ORGANIC INPUT 03',
-                서브타이틀: 'A premium listed organic input that combines calcium, magnesium, sulfur and bentonite to improve soil and support crop growth with less acidification concern. Listed after review by the National Agricultural Products Quality Management Service (Listing No. 3-3-729).',
+                서브타이틀: 'A listed organic input for soil improvement and crop growth, made from dolomite, sulfur, bentonite and molasses. Listed by the Sunchon National University Industry-Academic Cooperation Foundation (Listing No. 3-3-729). The listing covers allowable use only; efficacy and nutrient content are not guaranteed.',
                 규격: [
                     { label: 'Alkali fraction', value: '45.3%' },
                     { label: 'Total sulfur (S)', value: '16%' },
-                    { label: 'CaO', value: '22%' },
                     { label: 'Soluble magnesia (MgO)', value: '9.8%' }
                 ],
-                규격_보충설명: 'Main inputs: ultra-high-purity sulfur (99.5%+), calcareous magnesium rock, bentonite · Raw materials: dolomite 76%, molasses 4%, bentonite 2%, sulfur 18% · Net weight 20 kg · Shelf life 3 years',
+                규격_보충설명: 'Raw materials: dolomite 76%, molasses 4%, bentonite 2%, sulfur 18% · Net weight 20 kg · Shelf life 3 years',
                 주요사용처: [
                     { label: 'Listed organic input', detail: 'Root veg., grains, leafy, fruit veg., orchards, floriculture', icon: 'eco' },
                     { label: 'Leafy vegetables', detail: 'Example: 2 bags (40 kg) / 10a', icon: 'spa' },
@@ -1059,14 +1044,6 @@
                     { label: 'Fruit veg. & legumes', detail: 'Example: 2 bags (40 kg) / 10a', icon: 'local_florist' },
                     { label: 'Orchards', detail: 'Spread evenly around trees', icon: 'park' },
                     { label: 'Floriculture & greenhouses', detail: 'Apply alone ≥2 weeks before compost or compound fertilizer', icon: 'nutrition' }
-                ],
-                효능: [
-                    { headline: 'Listed organic input', desc: 'A listed organic input you can apply with confidence on certified and eco-friendly farms.' },
-                    { headline: 'Soil structure & uptake', desc: 'Bentonite and dolomite support soil structure and help compound nutrients absorb more effectively.' },
-                    { headline: 'Balanced Ca, Mg & S', desc: 'Supports stronger roots and stems, better fruit set and keeping quality.' },
-                    { headline: 'Flavor & texture', desc: 'Useful when aiming for higher sugar, crunch and eating quality.' },
-                    { headline: 'Less acidification stress', desc: 'Helps keep soil pH in a favorable range for nutrient use efficiency.' },
-                    { headline: 'Growth foundation', desc: 'Supports root vigor and soil microbial activity for healthy growth.' }
                 ],
                 사용시기: [
                     'Ideal timing is fall through early spring; it can be used any time of year if that window is missed.',
@@ -1086,12 +1063,6 @@
                     'By crop: leafy 2 bags / 40 kg · root crops & grains 3 bags / 60 kg · fruit vegetables & orchards 2 bags / 40 kg — incorporate 7–10 days before transplanting or sowing.',
                     'Adjust for soil, crop and climate; prioritize soil-test results.'
                 ],
-                추천_목록: [
-                    'Certified organic or eco-friendly farms needing balanced Ca, Mg and S',
-                    'Fields, orchards or greenhouse beds with acidification concerns',
-                    'Production focused on eating quality, sugar and storage in fruit and vegetables',
-                    'When you want a basal dressing alone, spaced apart from compound fertilizer'
-                ],
                 FAQ_목록: [
                     {
                         q: 'When should I apply it, and can I mix it with compound fertilizer?',
@@ -1099,7 +1070,7 @@
                     },
                     {
                         q: 'Can I apply by foliar spray or fertigation?',
-                        a: 'Soil incorporation and basal dressing are recommended. As a granular product, foliar and drip application are less effective and may clog emitters—not recommended.'
+                        a: 'Soil incorporation and basal dressing are recommended. As a granular product, it may clog emitters, so foliar and drip application are not recommended.'
                     }
                 ],
                 주의사항_목록: [
@@ -1112,7 +1083,7 @@
                 유기농업자재표시사항: [
                     'Listing No. 3-3-729 · Registered name: lime magnesia + clay mineral + sulfur (Saengsaenghwang Mag-Sulfur-Calcium)',
                     'Class: soil improvement and crop growth · Net weight 20 kg',
-                    'Main components: total sulfur 16%, alkali fraction 45.3%, CaO 22%, soluble magnesia 9.8%',
+                    'Main components: total sulfur 16%, alkali fraction 45.3%, soluble magnesia 9.8%',
                     'Raw materials: dolomite 76%, molasses 4%, bentonite 2%, sulfur 18%',
                     'Date of manufacture on bag front · Shelf life 3 years',
                     'Use: 60 kg / 10a before transplanting · Hanil C&S, 76 Duryu-gil, Angang-eup, Gyeongju · +82-54-762-9691~2',
@@ -1846,7 +1817,7 @@
             "제품명": "Saengsaenghwang 镁硫钙",
             "공시번호": "公示号 第3-3-729号",
             "카테고리": "ORGANIC INPUT 03",
-            "서브타이틀": "融合钙、镁、硫和膨润土的优质有机投入品，在改良土壤、帮助作物生长的同时减少土壤酸化的顾虑。经韩国国立农产品质量管理院审查公示（公示号第3-3-729号）。",
+            "서브타이틀": "以白云石、硫、膨润土和糖蜜为原料的土壤改良及作物生长用有机投入品。由国立顺天大学产学合作团公示（公示号 第3-3-729号）。公示仅确认可用于有机农产品生产，不保证其效果和养分含量。",
             "규격": [
                 {
                     "label": "碱分",
@@ -1857,15 +1828,11 @@
                     "value": "16%"
                 },
                 {
-                    "label": "CaO",
-                    "value": "22%"
-                },
-                {
                     "label": "可溶性氧化镁（MgO）",
                     "value": "9.8%"
                 }
             ],
-            "규격_보충설명": "主要原料：超高纯度硫（99.5%以上）、石灰质镁矿石、膨润土 · 原料配比：白云石76%、糖蜜4%、膨润土2%、硫18% · 净重20kg · 保质期3年",
+            "규격_보충설명": "原料配比：白云石76%、糖蜜4%、膨润土2%、硫18% · 净重20kg · 保质期3年",
             "주요사용처": [
                 {
                     "label": "有机投入品公示",
@@ -1898,32 +1865,6 @@
                     "icon": "nutrition"
                 }
             ],
-            "효능": [
-                {
-                    "headline": "有机投入品公示",
-                    "desc": "已公示的有机投入品，环保认证农户可放心使用。"
-                },
-                {
-                    "headline": "土壤结构与吸收",
-                    "desc": "膨润土和白云石帮助改善土壤结构，使复合养分更有效地被吸收。"
-                },
-                {
-                    "headline": "钙·镁·硫均衡",
-                    "desc": "帮助根茎更强壮，提高坐果率和耐储性。"
-                },
-                {
-                    "headline": "风味与口感",
-                    "desc": "适合追求更高糖度、脆度和食味品质的生产。"
-                },
-                {
-                    "headline": "减轻酸化压力",
-                    "desc": "帮助土壤pH保持在利于养分利用的范围内。"
-                },
-                {
-                    "headline": "生长基础",
-                    "desc": "帮助根系活力和土壤微生物活性，促进健康生长。"
-                }
-            ],
             "사용시기": [
                 "最佳施用时期为秋季至早春；错过该时期也可全年使用。",
                 "具体用量请参照当地土壤检测建议。",
@@ -1942,12 +1883,6 @@
                 "按作物：叶菜 2袋/40kg · 根菜·粮食 3袋/60kg · 果菜·果园 2袋/40kg，于定植或播种前7~10天混入土壤。",
                 "请根据土壤、作物和气候调整，优先参照土壤检测结果。"
             ],
-            "추천_목록": [
-                "需要均衡补充钙、镁、硫的有机认证或环保农户",
-                "担心土壤酸化的农田、果园或设施苗床",
-                "注重果蔬食味、糖度和耐储性的生产",
-                "希望与复合肥分开、单独作基肥施用时"
-            ],
             "FAQ_목록": [
                 {
                     "q": "什么时候施用？可以和复合肥混用吗？",
@@ -1955,7 +1890,7 @@
                 },
                 {
                     "q": "可以叶面喷施或随水滴灌吗？",
-                    "a": "建议拌土或作基肥施用。本品为颗粒产品，叶面喷施和滴灌效果较差，并可能堵塞滴头，不建议使用。"
+                    "a": "建议拌土或作基肥施用。本品为颗粒产品，叶面喷施和滴灌可能造成堵塞，不建议使用。"
                 }
             ],
             "주의사항_목록": [
@@ -1968,7 +1903,7 @@
             "유기농업자재표시사항": [
                 "公示号 第3-3-729号 · 名称·商标：石灰苦土+黏土矿物+硫（Saengsaenghwang 镁硫钙）",
                 "类别：土壤改良及作物生长用 · 净重20kg",
-                "主要成分：全硫16%，碱分45.3%，CaO 22%，可溶性氧化镁9.8%",
+                "主要成分：全硫16%，碱分45.3%，可溶性氧化镁9.8%",
                 "原料：白云石76%，糖蜜4%，膨润土2%，硫18%",
                 "生产日期：另标于包装正面 · 保质期3年",
                 "用法：定植前每1,000㎡ 60kg · HANIL C&S，韩国庆州市安康邑斗留路76号 · +82-54-762-9691~2",
@@ -2700,7 +2635,7 @@
             "제품명": "Saengsaenghwang Magie-Lưu huỳnh-Canxi",
             "공시번호": "Số công bố 3-3-729",
             "카테고리": "ORGANIC INPUT 03",
-            "서브타이틀": "Vật tư hữu cơ cao cấp kết hợp canxi, magie, lưu huỳnh và bentonite, giúp cải tạo đất và hỗ trợ cây sinh trưởng, đồng thời giảm lo ngại chua hóa đất. Đã được Cơ quan Quản lý Chất lượng Nông sản Quốc gia Hàn Quốc thẩm định và công bố (số công bố 3-3-729).",
+            "서브타이틀": "Vật tư hữu cơ dùng để cải tạo đất và cho cây trồng sinh trưởng, làm từ dolomite, lưu huỳnh, bentonite và rỉ đường. Được Tổ chức Hợp tác Đại học – Doanh nghiệp, Đại học Quốc gia Sunchon công bố (số công bố 3-3-729). Việc công bố chỉ xác nhận sản phẩm có thể dùng trong sản xuất nông sản hữu cơ, không bảo đảm hiệu quả và hàm lượng dinh dưỡng.",
             "규격": [
                 {
                     "label": "Độ kiềm",
@@ -2711,15 +2646,11 @@
                     "value": "16%"
                 },
                 {
-                    "label": "CaO",
-                    "value": "22%"
-                },
-                {
                     "label": "MgO hòa tan (MgO)",
                     "value": "9,8%"
                 }
             ],
-            "규격_보충설명": "Nguyên liệu chính: lưu huỳnh siêu tinh khiết (từ 99,5% trở lên), quặng magie đá vôi, bentonite · Tỷ lệ nguyên liệu: dolomite 76%, rỉ đường 4%, bentonite 2%, lưu huỳnh 18% · Khối lượng tịnh 20 kg · Hạn sử dụng 3 năm",
+            "규격_보충설명": "Tỷ lệ nguyên liệu: dolomite 76%, rỉ đường 4%, bentonite 2%, lưu huỳnh 18% · Khối lượng tịnh 20 kg · Hạn sử dụng 3 năm",
             "주요사용처": [
                 {
                     "label": "Vật tư hữu cơ đã công bố",
@@ -2752,32 +2683,6 @@
                     "icon": "nutrition"
                 }
             ],
-            "효능": [
-                {
-                    "headline": "Vật tư hữu cơ đã công bố",
-                    "desc": "Vật tư hữu cơ đã được công bố, nông trại có chứng nhận thân thiện môi trường có thể yên tâm sử dụng."
-                },
-                {
-                    "headline": "Cấu trúc đất và hấp thu",
-                    "desc": "Bentonite và dolomite giúp cải thiện cấu trúc đất, giúp các dưỡng chất phức hợp được hấp thu hiệu quả hơn."
-                },
-                {
-                    "headline": "Cân bằng canxi · magie · lưu huỳnh",
-                    "desc": "Giúp rễ và thân chắc khỏe hơn, tăng tỷ lệ đậu quả và khả năng bảo quản."
-                },
-                {
-                    "headline": "Hương vị và độ giòn",
-                    "desc": "Phù hợp với sản xuất hướng tới độ ngọt, độ giòn và chất lượng ăn uống cao hơn."
-                },
-                {
-                    "headline": "Giảm áp lực chua hóa",
-                    "desc": "Giúp pH đất duy trì trong khoảng thuận lợi cho việc sử dụng dinh dưỡng."
-                },
-                {
-                    "headline": "Nền tảng sinh trưởng",
-                    "desc": "Hỗ trợ sức sống của rễ và hoạt động của vi sinh vật đất, thúc đẩy cây sinh trưởng khỏe mạnh."
-                }
-            ],
             "사용시기": [
                 "Thời điểm bón tốt nhất là từ mùa thu đến đầu xuân; nếu lỡ thời điểm này vẫn có thể dùng quanh năm.",
                 "Liều lượng cụ thể hãy tham khảo khuyến nghị phân tích đất tại địa phương.",
@@ -2796,12 +2701,6 @@
                 "Theo cây trồng: rau ăn lá 2 bao/40 kg · rau ăn củ · cây lương thực 3 bao/60 kg · rau ăn quả · vườn cây 2 bao/40 kg, trộn vào đất 7–10 ngày trước khi trồng hoặc gieo.",
                 "Điều chỉnh theo đất, cây trồng và khí hậu; ưu tiên tham khảo kết quả phân tích đất."
             ],
-            "추천_목록": [
-                "Nông trại hữu cơ hoặc thân thiện môi trường cần bổ sung cân đối canxi, magie, lưu huỳnh",
-                "Ruộng, vườn cây hoặc luống nhà kính lo ngại đất bị chua hóa",
-                "Sản xuất chú trọng hương vị, độ ngọt và khả năng bảo quản của rau quả",
-                "Khi muốn bón lót riêng, tách biệt với phân NPK"
-            ],
             "FAQ_목록": [
                 {
                     "q": "Bón khi nào? Có thể trộn với phân NPK không?",
@@ -2809,7 +2708,7 @@
                 },
                 {
                     "q": "Có thể phun lá hoặc bón qua hệ thống tưới nhỏ giọt không?",
-                    "a": "Nên trộn vào đất hoặc bón lót. Đây là sản phẩm dạng hạt, phun lá và tưới nhỏ giọt kém hiệu quả và có thể làm tắc đầu nhỏ giọt, nên không khuyến nghị."
+                    "a": "Nên trộn vào đất hoặc bón lót. Đây là sản phẩm dạng hạt, phun lá và tưới nhỏ giọt có thể gây tắc, nên không khuyến nghị."
                 }
             ],
             "주의사항_목록": [
@@ -2822,7 +2721,7 @@
             "유기농업자재표시사항": [
                 "Số công bố 3-3-729 · Tên · nhãn hiệu: Vôi magie + khoáng sét + lưu huỳnh (Saengsaenghwang Magie-Lưu huỳnh-Canxi)",
                 "Phân loại: dùng cải tạo đất và hỗ trợ sinh trưởng cây trồng · Khối lượng tịnh 20 kg",
-                "Thành phần chính: lưu huỳnh tổng số 16%, độ kiềm 45,3%, CaO 22%, MgO hòa tan 9,8%",
+                "Thành phần chính: lưu huỳnh tổng số 16%, độ kiềm 45,3%, MgO hòa tan 9,8%",
                 "Nguyên liệu: dolomite 76%, rỉ đường 4%, bentonite 2%, lưu huỳnh 18%",
                 "Ngày sản xuất: ghi riêng ở mặt trước bao bì · Hạn sử dụng 3 năm",
                 "Cách dùng: 60 kg cho 1.000㎡ trước khi trồng · HANIL C&S, 76 Duryu-gil, Angang-eup, Gyeongju, Hàn Quốc · +82-54-762-9691~2",
