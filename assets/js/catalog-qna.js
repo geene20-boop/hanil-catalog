@@ -144,9 +144,9 @@
             var pill = it.private ? '<span class="qna-pill qna-pill--lock">비공개</span>'
                 : done ? '<span class="qna-pill qna-pill--done">답변완료</span>' : '<span class="qna-pill qna-pill--wait">답변대기</span>';
             var title = it.private ? '비공개 상담입니다' : esc((it.body || '').split('\n')[0].slice(0, 80)) + ((it.body || '').length > 80 ? '…' : '');
-            var who = it.private ? '' : esc(it.who) + ' · ';
+            var who = it.private || !it.who ? '' : esc(it.who) + ' · ';
             el.innerHTML = '<button type="button" class="qna-q__head" aria-expanded="false"><span class="qna-q__ic">' + ic(ICON[it.crop] || 'qi-sprout') + '</span>' +
-                '<span><span class="qna-q__t">' + title + '</span><span class="qna-q__m">' + pill + '<span>' + esc(it.crop) + ' · ' + who + esc(it.region) + ' · ' + esc(it.date) + '</span></span></span>' +
+                '<span><span class="qna-q__t">' + title + '</span><span class="qna-q__m">' + pill + '<span>' + esc(it.crop) + ' · ' + who + (it.region ? esc(it.region) + ' · ' : '') + esc(it.date) + '</span></span></span>' +
                 '<span class="qna-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></button>';
             var body = document.createElement('div');
             body.className = 'qna-q__body';
@@ -295,7 +295,7 @@
     function isPriv() { return $('#qna-vis-priv').checked; }
     function check() {
         var ok = state.picked && $('#qna-body').value.trim().length >= 5 && $('#qna-name').value.trim() &&
-            $('#qna-region').value && $('#qna-agree').checked && (!isPriv() || phone.value.trim().length >= 9);
+            $('#qna-region').value && $('#qna-age').checked && $('#qna-agree').checked && $('#qna-overseas').checked && (!isPriv() || phone.value.trim().length >= 9);
         submitBtn.disabled = !ok;
     }
     function say(text, err) {
@@ -303,26 +303,21 @@
         m.textContent = text;
         m.classList.toggle('is-err', !!err);
     }
-    ['#qna-body', '#qna-name', '#qna-region', '#qna-agree', '#qna-phone'].forEach(function (s) {
+    ['#qna-body', '#qna-name', '#qna-region', '#qna-age', '#qna-agree', '#qna-overseas', '#qna-phone'].forEach(function (s) {
         $(s).addEventListener('input', check);
         $(s).addEventListener('change', check);
     });
     root.querySelectorAll('input[name=visibility]').forEach(function (r) {
         r.addEventListener('change', function () { phone.hidden = !isPriv(); check(); });
     });
-    var pBtn = $('[data-qna-privacy-toggle]');
-    pBtn.addEventListener('click', function () {
-        var box = $('#qna-privacy');
-        box.hidden = !box.hidden;
-        pBtn.setAttribute('aria-expanded', String(!box.hidden));
-    });
-
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         if (submitBtn.disabled) return;
         var fd = new FormData(form);
         fd.set('crop', state.picked);
-        fd.set('agree', 'yes');
+        fd.set('agree', $('#qna-agree').checked ? 'yes' : '');
+        fd.set('agree_overseas', $('#qna-overseas').checked ? 'yes' : '');
+        fd.set('age14', $('#qna-age').checked ? 'yes' : '');
         fd.set('opened_at', String(state.openedAt));
         if (!isPriv()) fd.delete('phone');
         state.photos.forEach(function (p, i) { fd.append('photos', p.blob, 'photo-' + (i + 1) + '.jpg'); });

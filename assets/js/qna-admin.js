@@ -111,9 +111,9 @@
         main.innerHTML =
             '<div class="qna-ad__q"><b>[' + esc(it.crop) + ']</b> ' + esc(it.body) + '</div>' + photos +
             '<dl class="qna-ad__meta">' +
-            '<dt>보낸 분</dt><dd>' + esc(it.name) + ' · ' + esc(it.region) + '</dd>' +
+            '<dt>보낸 분</dt><dd>' + (it.name ? esc(it.name) + ' · ' + esc(it.region) : '보관 기간이 지나 지움') + '</dd>' +
             '<dt>공개</dt><dd>' + (it.visibility === 'priv' ? '비공개 상담 (전화로 답변)' : '공개 상담') + '</dd>' +
-            (it.visibility === 'priv' ? '<dt>전화</dt><dd>' + (it.phone ? esc(it.phone) + ' <button type="button" class="qna-btn qna-btn--sm qna-btn--warn" data-act="clear-phone">통화 마침 · 번호 지우기</button>' : '지움') + '</dd>' : '') +
+            (it.visibility === 'priv' ? '<dt>전화</dt><dd>' + (it.phone ? esc(it.phone) + ' <button type="button" class="qna-btn qna-btn--sm qna-btn--warn" data-act="clear-phone">통화 마침 · 번호 지우기</button><br><small>' + esc(new Date(it.phone_until).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })) + '에 자동으로 지워집니다</small>' : '지움') + '</dd>' : '') +
             ((it.soil_ph || it.soil_si) ? '<dt>토양검정</dt><dd>' + (it.soil_ph ? 'pH ' + esc(it.soil_ph) + ' ' : '') + (it.soil_si ? '유효규산 ' + esc(it.soil_si) + ' mg/kg' : '') + '</dd>' : '') +
             (it.product ? '<dt>물어본 제품</dt><dd>' + esc(state.products[it.product] || it.product) + '</dd>' : '') +
             '<dt>접수</dt><dd>' + esc(new Date(it.created_at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })) + '</dd></dl>' +
@@ -202,7 +202,8 @@
             state.items = d.items || [];
             state.products = d.products || {};
             state.banned = d.banned || [];
-            HanilAdmin.setWaiting(state.items.filter(function (it) { return it.status !== 'done' && !it.hidden; }).length);
+            HanilAdmin.setWaiting(state.items.filter(function (it) { return it.status !== 'done' && !it.hidden; }).length,
+                state.items.filter(function (it) { return it.status !== 'done' && it.phone_until && new Date(it.phone_until) - Date.now() < 7 * 86400000; }).length);
             drawList();
             drawMain();
         });

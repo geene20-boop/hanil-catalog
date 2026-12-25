@@ -147,7 +147,13 @@
 .qna-agree { display: flex; gap: 8px; font-size: 12.5px; align-items: flex-start; color: var(--q-muted); }
 .qna-agree button { all: unset; color: var(--q-green); font-weight: 700; cursor: pointer; text-decoration: underline; }
 .qna-privacy { font-size: 12px; color: var(--q-muted); background: var(--q-field); border-radius: 10px; padding: 10px 12px; margin: 0; line-height: 1.6; }
-.qna-privacy b { color: var(--q-ink); }
+.qna-consent { display: grid; gap: 10px; }
+.qna-agree b { color: var(--q-ink); font-size: 14px; }
+.qna-consent a { color: var(--q-green); font-weight: 700; text-decoration: underline; }
+dl.qna-privacy { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 6px 10px; word-break: keep-all; }
+.qna-privacy dt { color: var(--q-ink); font-weight: 700; }
+.qna-privacy dd { margin: 0; }
+.qna-privacy strong { font-size: 15px; font-weight: 800; color: var(--q-ink); }
 .qna-note { font-size: 12.5px; line-height: 1.55; color: var(--q-ink); background: var(--q-soft); border-radius: 12px; padding: 10px 12px; }
 .qna-btn { font-weight: 800; border: 0; border-radius: 14px; padding: 13px 22px; background: var(--q-green); color: #fff; cursor: pointer; width: 100%; font-size: 15px; }
 .qna-btn:disabled { opacity: .4; cursor: not-allowed; }

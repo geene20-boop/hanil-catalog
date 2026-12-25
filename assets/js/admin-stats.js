@@ -5,7 +5,7 @@
     var root = document.querySelector('[data-admin]');
     var st = function (k) { return root.querySelector('[data-st="' + k + '"]'); };
     var days = root.querySelector('[data-days]');
-    var api = null, data = null, waiting = null;
+    var api = null, data = null, waiting = null, soon = 0;
 
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -57,6 +57,7 @@
     function todo() {
         var li = [];
         if (waiting) li.push('<li><span>답변을 기다리는 상담이 <b>' + waiting + '건</b> 있습니다.</span><button type="button" data-to="s-qna">보기</button></li>');
+        if (soon) li.push('<li><span>전화번호가 7일 안에 자동으로 지워지는 비공개 상담이 <b>' + soon + '건</b> 있습니다. 먼저 전화해 주십시오.</span><button type="button" data-to="s-qna">보기</button></li>');
         if (data && data.missed.length) {
             li.push('<li><span>찾아도 결과가 없던 검색어: <b>' + data.missed.slice(0, 5).map(function (t) { return esc(t.term) + ' ' + t.n + '회'; }).join(', ') + '</b>. 홈페이지에 안내를 추가하면 도움이 됩니다.</span><button type="button" data-to="s-term">보기</button></li>');
         }
@@ -129,8 +130,9 @@
 
     window.HanilAdmin = {
         start: function (call) { api = call; return load(); },
-        setWaiting: function (n) {
+        setWaiting: function (n, phoneSoon) {
             waiting = n;
+            soon = phoneSoon || 0;
             var b = root.querySelector('[data-wait]');
             b.textContent = n;
             b.hidden = !n;

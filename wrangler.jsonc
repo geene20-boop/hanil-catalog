@@ -18,5 +18,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "hanil-qna" }
   ],
-  "observability": { "enabled": true }
+  // 매일 새벽 3시 17분(한국시간)에 보관 기간이 지난 개인정보를 지웁니다 (worker/retention.js)
+  "triggers": { "crons": ["17 18 * * *"] },
+  // 오류 기록만 남기고, 접속 정보가 담기는 요청별 기록은 남기지 않습니다
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

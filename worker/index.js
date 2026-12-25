@@ -23,6 +23,7 @@
  */
 
 import { STATS_TABLES, track, report } from './stats.js';
+import { purge, phoneUntil } from './retention.js';
 
 const CROPS = ['벼', '고추', '사과', '배', '복숭아', '포도', '시설채소', '기타'];
 const REGIONS = ['경북', '경남', '전남', '전북', '충남', '충북', '강원', '경기', '제주', '서울·인천', '부산·대구·울산', '광주·대전·세종', '기타'];
@@ -61,6 +62,11 @@ export default {
       console.error('qna error', err && err.stack || err);
       return json({ error: '일시적인 오류입니다. 잠시 후 다시 시도해 주세요.' }, 500);
     }
+  },
+  /* 하루 한 번(wrangler.jsonc의 crons) 보관 기간이 지난 개인정보를 지웁니다. */
+  async scheduled(event, env) {
+    await ensureSchema(env.DB);
+    await purge(env.DB);
   }
 };
 
@@ -228,6 +234,11 @@ async function createQuestion(request, env) {
   if (!name || name.length > 30) throw new HttpError(400, '이름 또는 농장명을 30자 이내로 적어 주세요.');
   if (!REGIONS.includes(region)) throw new HttpError(400, '지역을 골라 주세요.');
   if (get('agree') !== 'yes') throw new HttpError(400, '개인정보 수집·이용에 동의해 주세요.');
+  if (get('agree_overseas') !== 'yes') throw new HttpError(400, '개인정보 국외 보관에 동의해 주세요. 동의하지 않으시면 전화로 상담해 드립니다.');
+  if (get('age14') !== 'yes') throw new HttpError(400, '만 14세 이상인지 확인해 주세요. 만 14세 미만은 전화로 상담해 드립니다.');
+  if (visibility === 'pub' && /(01[016789]|0[2-6][0-9]?|070)[-.\s)]*\d{3,4}[-.\s]*\d{4}(?!\d)/.test(body + ' ' + name)) {
+    throw new HttpError(400, '공개 상담 글에는 전화번호를 적을 수 없습니다. 전화 답변을 원하시면 비공개 상담을 골라 주세요.');
+  }
   if (visibility === 'priv' && !/^[0-9+\-\s()]{9,20}$/.test(phone)) throw new HttpError(400, '비공개 상담은 연락받을 전화번호가 필요합니다.');
   if (product && !PRODUCTS[product]) throw new HttpError(400, '제품을 다시 골라 주세요.');
   if (ph && !/^\d{1,2}(\.\d{1,2})?$/.test(ph)) throw new HttpError(400, 'pH는 숫자로 적어 주세요. 예: 5.4');
@@ -332,13 +343,14 @@ function requireSameOrigin(request, url) {
 }
 
 async function listAdmin(env) {
+  const start = await purge(env.DB);
   const { results } = await env.DB.prepare(
     `SELECT q.id, q.created_at, q.crop, q.body, q.name, q.region, q.phone, q.soil_ph, q.soil_si, q.product,
             q.visibility, q.status, q.hidden, q.ans_judge, q.ans_manage, q.ans_check, q.ans_product, q.answered_at, q.photo_public
      FROM questions q ORDER BY (q.status = 'wait') DESC, q.id DESC LIMIT 500`
   ).all();
   const photoMap = await photoIdsFor(env, results.map(r => r.id));
-  results.forEach(r => { r.photos = photoMap[r.id] || []; });
+  results.forEach(r => { r.photos = photoMap[r.id] || []; r.phone_until = phoneUntil(r, start); });
   return json({ items: results, products: PRODUCTS, banned: BANNED }, 200, { 'Cache-Control': 'no-store' });
 }
 
@@ -542,6 +554,7 @@ function kstDate(iso) {
 
 function maskName(n) {
   const s = Array.from(String(n || '').trim());
+  if (!s.length) return '';
   if (s.length <= 1) return (s[0] || '') + '○';
   if (s.length === 2) return s[0] + '○';
   return s[0] + '○'.repeat(s.length - 2) + s[s.length - 1];
